@@ -1,0 +1,130 @@
+.after-sales-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-height: 100%;
+  padding: 32px;
+  background-color: #f5f7fa;
+}
+
+.after-sales-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.after-sales-page-title {
+  margin: 0;
+  color: #1d2939;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.after-sales-page-description {
+  margin: 8px 0 0;
+  color: #667085;
+  font-size: 14px;
+}
+
+.after-sales-stat-card,
+.after-sales-filter-card,
+.after-sales-table-card {
+  height: 100%;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+}
+
+.after-sales-stat-card .ant-statistic-title {
+  margin-bottom: 12px;
+  color: #667085;
+}
+
+.after-sales-stat-card .ant-statistic-content {
+  color: #1d2939;
+  font-weight: 700;
+}
+
+.after-sales-filter-card .ant-form {
+  row-gap: 16px;
+}
+
+.after-sales-search-input {
+  width: 300px;
+}
+
+.after-sales-filter-select {
+  width: 160px;
+}
+
+.after-sales-number {
+  color: #1677ff;
+  font-weight: 500;
+}
+
+.after-sales-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.after-sales-product-image {
+  flex-shrink: 0;
+  background-color: #f5f7fa;
+  font-size: 24px;
+}
+
+.after-sales-product-content,
+.after-sales-customer {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.after-sales-product-name {
+  overflow: hidden;
+  color: #1d2939;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.after-sales-product-spec,
+.after-sales-customer span:last-child {
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+.after-sales-amount {
+  color: #d92d20;
+}
+
+@media (max-width: 760px) {
+  .after-sales-page {
+    padding: 20px;
+  }
+
+  .after-sales-page-header {
+    flex-direction: column;
+  }
+
+  .after-sales-search-input,
+  .after-sales-filter-select {
+    width: 100%;
+  }
+
+  .after-sales-filter-card .ant-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .after-sales-filter-card .ant-form-item {
+    width: 100%;
+    margin-inline-end: 0;
+  }
+}

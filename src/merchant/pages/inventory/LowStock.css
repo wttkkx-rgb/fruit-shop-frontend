@@ -1,0 +1,55 @@
+.low-stock-stat-card,
+.low-stock-filter-card,
+.low-stock-table-card {
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+}
+
+.low-stock-stat-card {
+  height: 100%;
+}
+
+.low-stock-stat-card .ant-statistic-title {
+  margin-bottom: 12px;
+  color: #667085;
+}
+
+.low-stock-stat-card .ant-statistic-content {
+  color: #b54708;
+  font-weight: 700;
+}
+
+.low-stock-filter-card .ant-form {
+  row-gap: 16px;
+}
+
+.low-stock-search-input {
+  width: 280px;
+}
+
+.low-stock-status-select {
+  width: 180px;
+}
+
+.low-stock-number {
+  color: #d92d20;
+}
+
+@media (max-width: 760px) {
+  .low-stock-search-input,
+  .low-stock-status-select {
+    width: 100%;
+  }
+
+  .low-stock-filter-card .ant-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .low-stock-filter-card .ant-form-item {
+    width: 100%;
+    margin-inline-end: 0;
+  }
+}

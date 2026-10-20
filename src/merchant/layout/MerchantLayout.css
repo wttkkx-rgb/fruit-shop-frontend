@@ -1,0 +1,229 @@
+/* 商家后台公共布局 */
+
+/* 整个商家后台 */
+.merchant-layout {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f5f7fa;
+}
+
+/* 左侧菜单区域 */
+.merchant-sidebar {
+  width: 240px;
+  min-height: 100vh;
+  flex-shrink: 0;
+  background-color: #ffffff;
+  border-right: 1px solid #edf0f5;
+}
+
+/* 左上角品牌区域 */
+.merchant-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 72px;
+  padding: 0 20px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.merchant-logo-icon {
+  color: #259653;
+  font-size: 28px;
+}
+
+.merchant-logo-title {
+  color: #1d2939;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.merchant-logo-subtitle {
+  margin-top: 2px;
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+/* 左侧导航菜单 */
+.merchant-menu {
+  padding: 12px 8px;
+  border-inline-end: none !important;
+}
+
+/* 右侧主体区域 */
+.merchant-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* 侧边栏菜单选中态 */
+.merchant-menu .ant-menu-item {
+  border-radius: 8px;
+}
+
+.merchant-menu .ant-menu-item-selected {
+  background: #e8f5ee;
+}
+
+.merchant-menu .ant-menu-item-selected .ant-menu-item-icon,
+.merchant-menu .ant-menu-item-selected span {
+  color: #259653;
+  font-weight: 600;
+}
+
+/* 顶部栏标题 */
+.merchant-header-title {
+  font-size: 18px;
+}
+
+/* 内容区背景统一 */
+.merchant-content {
+  background: #f5f7fa;
+}
+
+/* 顶部栏 */
+.merchant-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  flex-shrink: 0;
+  padding: 0 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.merchant-header-title {
+  margin: 0;
+  color: #1d2939;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.merchant-header-subtitle {
+  margin: 4px 0 0;
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+/* 顶部栏右侧 */
+.merchant-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.merchant-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.merchant-user-name {
+  color: #344054;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.merchant-user-role {
+  margin-top: 2px;
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+/* 当前页面内容区域 */
+.merchant-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.merchant-user-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.merchant-user-button:hover .merchant-user-name {
+  color: #1677ff;
+}
+
+.merchant-dropdown-role {
+  margin-top: 2px;
+  color: #8c8c8c;
+  font-size: 12px;
+}
+
+.merchant-notification-panel {
+  width: 380px;
+  max-width: calc(100vw - 40px);
+  /* 固定高度上限，避免通知条数多时把弹层撑满整屏、盖住下面对话内容。
+     取「560px」与「视口高度减去页头/间距」的较小值，
+     矮屏（笔记本 768p）下也不会溢出到屏幕外。 */
+  max-height: min(560px, calc(100vh - 160px));
+  display: flex;
+  flex-direction: column;
+}
+
+.merchant-notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* 不参与压缩，始终固定在面板顶部 */
+  flex: 0 0 auto;
+  padding: 4px 12px 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* 通知列表：唯一可滚动区域。
+   ⚠️ min-height: 0 不能省 —— flex 子项默认 min-height: auto，
+   不加这行列表不会收缩到父容器高度以下，overflow-y 永远不生效。 */
+.merchant-notification-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  /* 滚到列表首尾时不再把整个页面带着滚（用户反馈的「影响到整个页面」） */
+  overscroll-behavior: contain;
+}
+
+.merchant-notification-item {
+  padding-right: 12px !important;
+  padding-left: 12px !important;
+}
+
+.merchant-notification-unread {
+  background: #f5f9ff;
+}
+
+.merchant-notification-time {
+  margin-top: 5px;
+  color: #a0a7b1;
+  font-size: 12px;
+}
+
+/* 用户设置 - 头像选择 */
+.merchant-avatar-picker {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  padding: 18px;
+  border: 1px dashed #d9d9d9;
+  border-radius: 12px;
+  background-color: #fafafa;
+}
+
+.merchant-avatar-picker-tip {
+  margin-top: 8px;
+  color: #8c8c8c;
+  font-size: 12px;
+}

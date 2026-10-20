@@ -1,0 +1,131 @@
+.shipping-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-height: 100%;
+  padding: 32px;
+  background-color: #f5f7fa;
+}
+
+.shipping-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.shipping-page-title {
+  margin: 0;
+  color: #1d2939;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.shipping-page-description {
+  margin: 8px 0 0;
+  color: #667085;
+  font-size: 14px;
+}
+
+.shipping-stat-card,
+.shipping-filter-card,
+.shipping-table-card {
+  height: 100%;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+}
+
+.shipping-stat-card .ant-statistic-title,
+.shipping-progress-title {
+  margin-bottom: 12px;
+  color: #667085;
+}
+
+.shipping-stat-card .ant-statistic-content {
+  color: #1d2939;
+  font-weight: 700;
+}
+
+.shipping-filter-card .ant-form {
+  row-gap: 16px;
+}
+
+.shipping-search-input {
+  width: 280px;
+}
+
+.shipping-status-select {
+  width: 180px;
+}
+
+.shipping-order-number {
+  color: #1677ff;
+  font-weight: 500;
+}
+
+.shipping-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shipping-product-image {
+  flex-shrink: 0;
+  background-color: #f5f7fa;
+  font-size: 24px;
+}
+
+.shipping-product-content,
+.shipping-customer {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shipping-product-name {
+  overflow: hidden;
+  color: #1d2939;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shipping-product-spec,
+.shipping-customer span:last-child {
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+.shipping-order-amount {
+  color: #d92d20;
+}
+
+@media (max-width: 760px) {
+  .shipping-page {
+    padding: 20px;
+  }
+
+  .shipping-page-header {
+    flex-direction: column;
+  }
+
+  .shipping-search-input,
+  .shipping-status-select {
+    width: 100%;
+  }
+
+  .shipping-filter-card .ant-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .shipping-filter-card .ant-form-item {
+    width: 100%;
+    margin-inline-end: 0;
+  }
+}

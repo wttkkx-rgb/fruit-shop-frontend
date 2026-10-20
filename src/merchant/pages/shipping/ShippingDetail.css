@@ -1,0 +1,105 @@
+.shipping-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.shipping-detail-card {
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+}
+
+.shipping-detail-card .ant-card-head-title {
+  color: #1d2939;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.shipping-detail-alert {
+  margin-bottom: 24px;
+}
+
+.shipping-detail-product {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.shipping-detail-product-image {
+  flex-shrink: 0;
+  background-color: #f5f7fa;
+  font-size: 25px;
+}
+
+.shipping-detail-product-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.shipping-detail-product-name {
+  overflow: hidden;
+  color: #1d2939;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shipping-detail-product-spec {
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+.shipping-detail-subtotal {
+  color: #d92d20;
+}
+
+.shipping-detail-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #edf0f5;
+}
+
+.shipping-logistics-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.shipping-logistics-item strong {
+  color: #1d2939;
+}
+
+.shipping-logistics-item span {
+  color: #475467;
+}
+
+.shipping-logistics-item time {
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .shipping-detail-actions {
+    justify-content: stretch;
+  }
+
+  .shipping-detail-actions .ant-space {
+    width: 100%;
+  }
+
+  .shipping-detail-actions .ant-space-item {
+    flex: 1;
+  }
+
+  .shipping-detail-actions .ant-btn {
+    width: 100%;
+  }
+}

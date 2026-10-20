@@ -1,0 +1,86 @@
+.ai-history-stat-card,
+.ai-history-filter-card,
+.ai-history-table-card {
+  height: 100%;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+}
+
+.ai-history-stat-card .ant-statistic-title {
+  margin-bottom: 12px;
+  color: #667085;
+}
+
+.ai-history-stat-card .ant-statistic-content {
+  color: #1d2939;
+  font-weight: 700;
+}
+
+.ai-history-search-input {
+  width: min(420px, 100%);
+}
+
+.ai-history-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ai-history-title strong {
+  overflow: hidden;
+  color: #1d2939;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-history-avatar {
+  flex-shrink: 0;
+  background-color: #1677ff;
+}
+
+.ai-history-preview {
+  display: block;
+  overflow: hidden;
+  color: #667085;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-history-drawer-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 24px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background-color: #f5f7fa;
+  color: #667085;
+  font-size: 12px;
+}
+
+.ai-history-message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ai-history-message-list .ai-message-body {
+  max-width: 86%;
+}
+
+@media (max-width: 760px) {
+  .ai-history-table-card .ant-card-head-wrapper {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ai-history-table-card .ant-card-extra {
+    margin-inline-start: 0;
+  }
+
+  .ai-history-message-list .ai-message-body {
+    max-width: 90%;
+  }
+}

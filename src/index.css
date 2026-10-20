@@ -1,0 +1,28 @@
+/* 全局基础样式 */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+  background-color: #f5f7fa;
+  color: #1f1f1f;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}

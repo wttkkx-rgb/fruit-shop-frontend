@@ -1,0 +1,86 @@
+/* 商品详情页面 */
+
+.product-detail-card {
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+}
+
+.product-detail-summary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.product-detail-image {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f7fa;
+  font-size: 56px;
+}
+
+.product-detail-main {
+  min-width: 0;
+}
+
+.product-detail-name {
+  margin: 0 0 10px;
+  color: #1d2939;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.product-detail-subtitle {
+  margin: 0 0 16px;
+  color: #667085;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.product-detail-price {
+  color: #f04438;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.product-detail-original-price {
+  margin-left: 12px;
+  color: #98a2b3;
+  font-size: 14px;
+  text-decoration: line-through;
+}
+
+.product-detail-description {
+  margin: 0;
+  color: #475467;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.product-detail-empty {
+  padding: 40px 0;
+}
+
+@media (max-width: 700px) {
+  .product-detail-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .product-detail-image {
+    width: 100%;
+  }
+
+  .product-detail-name {
+    font-size: 22px;
+  }
+
+  .product-detail-price {
+    font-size: 24px;
+  }
+}

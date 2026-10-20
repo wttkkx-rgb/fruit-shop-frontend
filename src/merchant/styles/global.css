@@ -1,0 +1,105 @@
+/* 商家后台全局样式 */
+
+/* 页面内容区 */
+.merchant-content {
+  padding: var(--space-page);
+}
+
+/* 页头 */
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  margin: 0;
+  color: var(--color-text-title);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.page-subtitle {
+  margin-top: 4px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+/* 卡片统一 */
+.merchant-content .ant-card {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.filter-card {
+  margin-bottom: 16px;
+}
+
+/* 各业务页已有的筛选卡片统一间距 */
+.order-filter-card,
+.product-filter-card,
+.inventory-filter-card,
+.low-stock-filter-card,
+.stock-records-filter-card,
+.shipping-filter-card,
+.after-sales-filter-card,
+.customer-filter-card,
+.employee-filter-card,
+.ai-history-filter-card {
+  margin-bottom: 16px;
+}
+
+/* 金额强调 */
+.amount-text {
+  font-weight: 700;
+  color: var(--color-text-title);
+}
+
+/* 统计卡片 */
+.stat-card .ant-statistic-title {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+.stat-card .ant-statistic-content {
+  color: var(--color-text-title);
+  font-weight: 700;
+}
+
+/* 表格统一 */
+.merchant-content .ant-table-thead > tr > th {
+  background: #f9fafb;
+  color: var(--color-text-title);
+  font-weight: 600;
+}
+
+.merchant-content .ant-table-tbody > tr:hover > td {
+  background: #f8fdfa;
+}
+
+/* Tag 统一为圆角胶囊 */
+.merchant-content .ant-tag {
+  border-radius: var(--radius-small);
+}
+
+/* 分页右对齐 */
+.merchant-content .ant-pagination {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d0d5dd;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
