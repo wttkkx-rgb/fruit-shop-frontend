@@ -81,7 +81,10 @@ function decodeJwtPayload(token) {
 
 function buildUserFromLoginData(data) {
   if (data?.user) {
-    return data.user
+    return {
+      ...data.user,
+      mustChangePassword: Boolean(data.user.mustChangePassword),
+    }
   }
 
   const token = typeof data === 'string' ? data : data?.token
@@ -98,6 +101,9 @@ function buildUserFromLoginData(data) {
     role: roleCode,
     roleLabel: getRoleLabel(roleCode),
     avatar: claims.avatar || '',
+    // 管理员重置过密码的账号，登录时 JWT 里带这个标记，
+    // 前端据此弹出不可关闭的改密框。旧令牌没有该 claim 就是 false。
+    mustChangePassword: Boolean(claims.mustChangePassword),
   }
 }
 
@@ -144,6 +150,8 @@ export async function loginMerchant(values) {
   return {
     success: true,
     user: authData.user,
+    // 调用方（登录页）据此决定要不要立刻强插改密框
+    mustChangePassword: Boolean(authData.user.mustChangePassword),
   }
 }
 
@@ -186,10 +194,23 @@ export function getMerchantAuth() {
   }
 }
 
+/**
+ * 是否处于「可以正常使用系统」的登录态。
+ *
+ * <p>待改密的会话（管理员刚重置过密码）在这里<b>刻意不算已登录</b>：
+ * 登录页靠它决定要不要跳后台、ProtectedRoute 靠它决定要不要放行。
+ * 若把这类会话当成已登录，用户一刷新页面就会被直接送进后台，
+ * 强制改密形同虚设 —— 令牌仍然保留在 localStorage 里，
+ * 只是够不着任何业务路由，改密请求照常能带上它。
+ */
 export function isMerchantLoggedIn() {
-  return Boolean(
-    getMerchantAuth()?.isLoggedIn,
-  )
+  const authData = getMerchantAuth()
+
+  if (!authData?.isLoggedIn) {
+    return false
+  }
+
+  return !authData.user?.mustChangePassword
 }
 
 export function getMerchantUser() {

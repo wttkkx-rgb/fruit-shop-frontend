@@ -36,6 +36,7 @@ CREATE TABLE `user` (
   role VARCHAR(30) NOT NULL COMMENT '角色码：admin=管理员，employee=员工；判定入口 RoleUtils',
   hire_date DATE NULL COMMENT '入职日期',
   status ENUM('active', 'disabled') NOT NULL DEFAULT 'active',
+  must_change_password TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否必须先改密码：1=管理员重置后尚未修改，0=正常',
   active_ai_session_id VARCHAR(40) NULL COMMENT '当前激活 AI 会话',
   last_login_at DATETIME NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,

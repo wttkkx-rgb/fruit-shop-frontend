@@ -127,16 +127,36 @@ export async function deleteEmployee(employeeId) {
   return true
 }
 
+/**
+ * 本人修改自己的登录密码。
+ *
+ * <p>走的是通用的 {@code PUT /merchant}：后端在非管理员分支里校验
+ * 「只能改自己 + 不能碰 role/status/hireDate」，改密成功后会清除
+ * must_change_password 标记。
+ */
+export async function changeOwnPassword(
+  employeeId,
+  newPassword,
+) {
+  await put('/merchant', {
+    id: String(employeeId),
+    password: newPassword,
+  })
+}
+
 export async function resetEmployeePassword(
   employeeId,
 ) {
-  // 统一重置为默认密码 123456
-  const temporaryPassword = '123456'
+  // 临时密码由后端 SecureRandom 生成，明文只在这次响应里出现一次。
+  // 改造前是前端写死 '123456' 再走 PUT /merchant 提交的 ——
+  // 固定默认密码等于给所有被重置的账号一个公开口令，
+  // 而且这条路径走的是通用资料更新接口，任何员工都能重置别人。
+  const data = await post(
+    `/merchant/${encodeURIComponent(String(employeeId))}/reset-password`,
+  )
 
-  await put('/merchant', {
-    id: String(employeeId),
-    password: temporaryPassword,
-  })
-
-  return { temporaryPassword }
+  return {
+    temporaryPassword: data?.temporaryPassword || '',
+    mustChangePassword: Boolean(data?.mustChangePassword),
+  }
 }

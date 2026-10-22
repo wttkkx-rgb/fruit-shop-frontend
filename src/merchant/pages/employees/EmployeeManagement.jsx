@@ -26,6 +26,7 @@ import {
   Switch,
   Table,
   Tag,
+  Typography,
 } from 'antd'
 
 import {
@@ -331,15 +332,20 @@ function EmployeeManagement() {
                 <span>员工：{employee.name}</span>
 
                 <span>
-                  重置后的密码：
-                  <strong>
+                  临时密码：
+                  <Typography.Text
+                    strong
+                    copyable={{
+                      text: result.temporaryPassword,
+                    }}
+                  >
                     {result.temporaryPassword}
-                  </strong>
+                  </Typography.Text>
                 </span>
 
                 <span>
-                  密码已统一重置为 123456，
-                  请提醒员工使用新密码登录。
+                  这串密码只显示这一次，关掉弹窗就再也查不到了。
+                  员工首次登录时会被要求先改成自己的密码。
                 </span>
               </div>
             ),

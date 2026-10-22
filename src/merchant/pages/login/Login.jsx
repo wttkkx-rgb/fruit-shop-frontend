@@ -4,14 +4,17 @@ import {
   ShopOutlined,
   UserOutlined,
 } from '@ant-design/icons'
-import { Button, Card, Form, Input, Typography, message } from 'antd'
+import { Button, Card, Form, Input, Modal, Typography, message } from 'antd'
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 
 import { registerUser } from '../../api/authApi'
+import { changeOwnPassword } from '../../api/employeeApi'
 import {
+  getMerchantAuth,
   isMerchantLoggedIn,
   loginMerchant,
+  logoutMerchant,
 } from '../../utils/authStorage'
 import './Login.css'
 
@@ -32,6 +35,19 @@ function Login() {
 
   const [loginForm] = Form.useForm()
   const [registerForm] = Form.useForm()
+  const [changeForm] = Form.useForm()
+
+  const [changingPassword, setChangingPassword] = useState(false)
+  // 非 null 表示「这把密码是管理员重置的，必须先改掉」，
+  // 值就是当次登录返回的用户，用来拿到 id。
+  //
+  // 初始值从 localStorage 里捞：令牌是持久化的，刷新页面后状态会丢，
+  // 光靠 setState 的话按一下 F5 就看不到改密框了。
+  const [forcedChangeUser, setForcedChangeUser] = useState(() => {
+    const storedUser = getMerchantAuth()?.user
+
+    return storedUser?.mustChangePassword ? storedUser : null
+  })
 
   if (isMerchantLoggedIn()) {
     return <Navigate to="/merchant/dashboard" replace />
@@ -47,6 +63,13 @@ function Login() {
 
       if (!result.success) {
         message.error(result.message)
+        return
+      }
+
+      // 管理员重置过密码的账号：先拦住改密，改完再重新登录。
+      // 不进主页面，避免用户带着临时密码在里面到处点。
+      if (result.mustChangePassword) {
+        setForcedChangeUser(result.user)
         return
       }
 
@@ -125,6 +148,39 @@ function Login() {
     })
 
     setMode(LOGIN_MODE)
+  }
+
+  const handleForcedChange = async (values) => {
+    if (!forcedChangeUser) {
+      return
+    }
+
+    setChangingPassword(true)
+
+    try {
+      await changeOwnPassword(
+        forcedChangeUser.id,
+        values.newPassword,
+      )
+
+      // 改完立刻作废本地令牌：旧 JWT 里仍然带着 mustChangePassword=true，
+      // 不清掉的话刷新页面又会被拦一次。
+      logoutMerchant()
+      setForcedChangeUser(null)
+      changeForm.resetFields()
+      loginForm.setFieldsValue({
+        username: forcedChangeUser.username,
+        password: '',
+      })
+
+      message.success('密码已修改，请用新密码重新登录')
+    } catch (error) {
+      message.error(
+        error.message || '密码修改失败，请重试',
+      )
+    } finally {
+      setChangingPassword(false)
+    }
   }
 
   const loginPane = (
@@ -327,8 +383,9 @@ function Login() {
   )
 
   return (
-    <div className="merchant-login-page">
-      <Card className="merchant-login-card">
+    <>
+      <div className="merchant-login-page">
+        <Card className="merchant-login-card">
         <div className="merchant-login-header">
           <div className="merchant-login-icon">
             <ShopOutlined />
@@ -358,8 +415,99 @@ function Login() {
             请先在数据库中执行 02_seed_data.sql 初始化用户
           </div>
         </div>
-      </Card>
-    </div>
+        </Card>
+      </div>
+
+      {/*
+        强制改密框：closable / maskClosable / keyboard 全部关掉，
+        点遮罩、按 Esc、点右上角都关不掉 —— 否则「强制」两个字没有意义。
+        footer 直接用 null，把提交按钮放进表单里：
+        只靠 cancelButtonProps 隐藏「取消」的话按钮还留在 DOM 里，
+        既有被键盘 Tab 到的可能，也让「关不掉」这件事没法被测试证明。
+      */}
+      <Modal
+        open={Boolean(forcedChangeUser)}
+        title="请先修改登录密码"
+        closable={false}
+        maskClosable={false}
+        keyboard={false}
+        footer={null}
+      >
+        <Paragraph>
+          你的密码刚被管理员重置，需要先改成自己的密码才能继续使用。
+        </Paragraph>
+
+        <Form
+          form={changeForm}
+          layout="vertical"
+          onFinish={handleForcedChange}
+        >
+          <Form.Item
+            label="新密码"
+            name="newPassword"
+            rules={[
+              {
+                required: true,
+                message: '请输入新密码',
+              },
+              {
+                min: 6,
+                max: 64,
+                message: '密码长度需为 6~64 位',
+              },
+            ]}
+          >
+            <Input.Password
+              prefix={<LockOutlined />}
+              placeholder="6~64 位，不要再用临时密码"
+              autoComplete="new-password"
+            />
+          </Form.Item>
+
+          <Form.Item
+            label="确认新密码"
+            name="confirmPassword"
+            dependencies={['newPassword']}
+            rules={[
+              {
+                required: true,
+                message: '请再次输入新密码',
+              },
+              ({ getFieldValue }) => ({
+                validator(_, value) {
+                  if (
+                    !value ||
+                    getFieldValue('newPassword') === value
+                  ) {
+                    return Promise.resolve()
+                  }
+
+                  return Promise.reject(
+                    new Error('两次输入的密码不一致'),
+                  )
+                },
+              }),
+            ]}
+          >
+            <Input.Password
+              prefix={<LockOutlined />}
+              placeholder="请再次输入新密码"
+              autoComplete="new-password"
+            />
+          </Form.Item>
+
+          <Button
+            type="primary"
+            htmlType="submit"
+            block
+            loading={changingPassword}
+            className="merchant-login-button"
+          >
+            修改并重新登录
+          </Button>
+        </Form>
+      </Modal>
+    </>
   )
 }
 
