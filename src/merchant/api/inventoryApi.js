@@ -29,6 +29,9 @@ export async function getInventoryPage(params = {}) {
         : params.stockStatus || '',
     page: params.page || 1,
     pageSize: params.pageSize || 8,
+    // 排序下推后端：列头排序对全部数据生效，不再只排当前页
+    sortField: params.sortField || '',
+    sortOrder: params.sortOrder || '',
   })
 
   return {
@@ -54,6 +57,8 @@ export async function getLowStockPage(params = {}) {
           : params.warningStatus || '',
       page: params.page || 1,
       pageSize: params.pageSize || 8,
+      sortField: params.sortField || '',
+      sortOrder: params.sortOrder || '',
     },
   )
 

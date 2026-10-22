@@ -23,6 +23,11 @@ import {
 import { useNavigate } from 'react-router'
 
 import { getInventoryPage } from '../../api/inventoryApi'
+import {
+  sortOrderOf,
+  sorterChanged,
+  toSortParams,
+} from '../../utils/tableSort'
 import './InventoryList.css'
 
 const PAGE_SIZE = 8
@@ -87,6 +92,8 @@ function InventoryList() {
   const [total, setTotal] = useState(0)
   const [inventoryStatistics, setInventoryStatistics] = useState(EMPTY_STATISTICS)
   const [page, setPage] = useState(1)
+  // 列头排序状态：交给后端做全量排序，前端只保留字段名与方向
+  const [sorter, setSorter] = useState(null)
   const [loading, setLoading] = useState(true)
   const [filters, setFilters] = useState({
     keyword: '',
@@ -102,6 +109,7 @@ function InventoryList() {
 
         const data = await getInventoryPage({
           ...filters,
+          ...toSortParams(sorter),
           page,
           pageSize: PAGE_SIZE,
         })
@@ -131,7 +139,7 @@ function InventoryList() {
     return () => {
       cancelled = true
     }
-  }, [filters, page])
+  }, [filters, page, sorter])
 
   // 筛选与统计口径全部由后端按同一条件算，前端不再对一页数据二次过滤/统计
   const handleSearch = (values) => {
@@ -186,8 +194,10 @@ function InventoryList() {
       dataIndex: 'stock',
       key: 'stock',
       width: 130,
-      sorter: (firstProduct, secondProduct) =>
-        Number(firstProduct.stock || 0) - Number(secondProduct.stock || 0),
+      // 排序下推后端：只发字段名，SQL 里按白名单换算成列，
+      // 对全部数据生效（原先的写法只排当前页）
+      sorter: true,
+      sortOrder: sortOrderOf(sorter, 'stock'),
       render: (stock) => {
         return (
           <span className={Number(stock) < 10 ? 'inventory-stock-danger' : ''}>
@@ -355,6 +365,14 @@ function InventoryList() {
           dataSource={products}
           loading={loading}
           rowKey="id"
+          onChange={(pagination, filters, nextSorter) => {
+            // 排序键变了就回第一页，否则「另一个排序下的第 3 页」会被误读成没生效
+            if (sorterChanged(sorter, nextSorter)) {
+              setPage(1)
+            }
+
+            setSorter(nextSorter)
+          }}
           pagination={{
             current: page,
             pageSize: PAGE_SIZE,

@@ -34,6 +34,9 @@ export async function getOrderPage(params = {}) {
         : params.paymentStatus || '',
     page: params.page || 1,
     pageSize: params.pageSize || 8,
+    // 排序下推后端：列头排序对全部数据生效，不再只排当前页
+    sortField: params.sortField || '',
+    sortOrder: params.sortOrder || '',
   })
 
   const rows = Array.isArray(data?.rows)

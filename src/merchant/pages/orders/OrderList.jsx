@@ -23,6 +23,11 @@ import {
 import { useNavigate } from 'react-router'
 
 import { getOrderPage } from '../../api/orderApi'
+import {
+  sortOrderOf,
+  sorterChanged,
+  toSortParams,
+} from '../../utils/tableSort'
 import ProductImage from '../../components/ProductImage'
 import './OrderList.css'
 
@@ -153,6 +158,8 @@ function OrderList() {
   })
   const [loading, setLoading] = useState(true)
   const [page, setPage] = useState(1)
+  // 列头排序状态：交给后端做全量排序，前端只保留字段名与方向
+  const [sorter, setSorter] = useState(null)
 
   const [filters, setFilters] = useState({
     keyword: '',
@@ -170,6 +177,7 @@ function OrderList() {
 
         const result = await getOrderPage({
           ...filters,
+          ...toSortParams(sorter),
           page,
           pageSize: PAGE_SIZE,
         })
@@ -199,7 +207,7 @@ function OrderList() {
     return () => {
       cancelled = true
     }
-  }, [filters, page, messageApi])
+  }, [filters, page, sorter, messageApi])
 
   const handleSearch = (values) => {
     setPage(1)
@@ -281,8 +289,9 @@ function OrderList() {
       dataIndex: 'totalAmount',
       key: 'totalAmount',
       width: 120,
-      sorter: (firstOrder, secondOrder) =>
-        Number(firstOrder.totalAmount) - Number(secondOrder.totalAmount),
+      // 排序下推后端：对全部订单生效，原先只排当前页
+      sorter: true,
+      sortOrder: sortOrderOf(sorter, 'totalAmount'),
       render: (amount) => (
         <strong className="order-amount">
           ¥{Number(amount || 0).toFixed(2)}
@@ -430,6 +439,14 @@ function OrderList() {
           dataSource={rows}
           loading={loading}
           rowKey="id"
+          onChange={(pagination, filters, nextSorter) => {
+            // 排序键变了就回第一页
+            if (sorterChanged(sorter, nextSorter)) {
+              setPage(1)
+            }
+
+            setSorter(nextSorter)
+          }}
           pagination={{
             current: page,
             pageSize: PAGE_SIZE,

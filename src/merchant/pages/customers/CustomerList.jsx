@@ -24,6 +24,11 @@ import {
 import { useNavigate } from 'react-router'
 
 import { getCustomerPage } from '../../api/customerApi'
+import {
+  sortOrderOf,
+  sorterChanged,
+  toSortParams,
+} from '../../utils/tableSort'
 import './CustomerList.css'
 
 const PAGE_SIZE = 8
@@ -130,6 +135,8 @@ function CustomerList() {
   const [total, setTotal] = useState(0)
   const [statistics, setStatistics] = useState(EMPTY_STATISTICS)
   const [page, setPage] = useState(1)
+  // 列头排序状态：交给后端做全量排序，前端只保留字段名与方向
+  const [sorter, setSorter] = useState(null)
   const [loading, setLoading] = useState(true)
 
   const [filters, setFilters] = useState({
@@ -147,6 +154,7 @@ function CustomerList() {
 
         const result = await getCustomerPage({
           ...filters,
+          ...toSortParams(sorter),
           page,
           pageSize: PAGE_SIZE,
         })
@@ -176,7 +184,7 @@ function CustomerList() {
     return () => {
       cancelled = true
     }
-  }, [filters, page, messageApi])
+  }, [filters, page, sorter, messageApi])
 
   // 关键字、会员等级、客户状态的筛选与卡片统计全部由后端按同一条件聚合，
   // 前端不再对「已分页的一页数据」二次过滤 —— 那样过滤结果必然残缺。
@@ -258,9 +266,9 @@ function CustomerList() {
       dataIndex: 'orderCount',
       key: 'orderCount',
       width: 120,
-      sorter: (firstCustomer, secondCustomer) =>
-        Number(firstCustomer.orderCount || 0) -
-        Number(secondCustomer.orderCount || 0),
+      // 排序下推后端（订单数量是 orders 的聚合值，SQL 里 join 子查询算）
+      sorter: true,
+      sortOrder: sortOrderOf(sorter, 'orderCount'),
       render: (orderCount) => `${orderCount || 0} 笔`,
     },
     {
@@ -268,9 +276,8 @@ function CustomerList() {
       dataIndex: 'totalSpent',
       key: 'totalSpent',
       width: 140,
-      sorter: (firstCustomer, secondCustomer) =>
-        Number(firstCustomer.totalSpent || 0) -
-        Number(secondCustomer.totalSpent || 0),
+      sorter: true,
+      sortOrder: sortOrderOf(sorter, 'totalSpent'),
       render: (totalSpent) => (
         <strong className="customer-total-spent">
           ¥{Number(totalSpent || 0).toFixed(2)}
@@ -411,6 +418,14 @@ function CustomerList() {
           dataSource={customerList}
           loading={loading}
           rowKey="id"
+          onChange={(pagination, filters, nextSorter) => {
+            // 排序键变了就回第一页
+            if (sorterChanged(sorter, nextSorter)) {
+              setPage(1)
+            }
+
+            setSorter(nextSorter)
+          }}
           pagination={{
             current: page,
             pageSize: PAGE_SIZE,

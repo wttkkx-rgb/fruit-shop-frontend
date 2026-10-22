@@ -19,6 +19,9 @@ export async function getCustomerPage(params = {}) {
       params.status === 'all' ? '' : params.status || '',
     page: params.page || 1,
     pageSize: params.pageSize || 8,
+    // 排序下推后端：列头排序对全部数据生效，不再只排当前页
+    sortField: params.sortField || '',
+    sortOrder: params.sortOrder || '',
   })
 
   const statistics = data?.statistics || {}

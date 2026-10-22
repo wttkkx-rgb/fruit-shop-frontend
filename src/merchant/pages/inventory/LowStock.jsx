@@ -23,6 +23,11 @@ import {
 import { useNavigate } from 'react-router'
 
 import { getLowStockPage } from '../../api/inventoryApi'
+import {
+  sortOrderOf,
+  sorterChanged,
+  toSortParams,
+} from '../../utils/tableSort'
 import './InventoryList.css'
 import './LowStock.css'
 
@@ -81,6 +86,8 @@ function LowStock() {
   const [total, setTotal] = useState(0)
   const [warningStatistics, setWarningStatistics] = useState(EMPTY_STATISTICS)
   const [page, setPage] = useState(1)
+  // 列头排序状态：交给后端做全量排序，前端只保留字段名与方向
+  const [sorter, setSorter] = useState(null)
   const [loading, setLoading] = useState(true)
 
   const [filters, setFilters] = useState({
@@ -97,6 +104,7 @@ function LowStock() {
 
         const data = await getLowStockPage({
           ...filters,
+          ...toSortParams(sorter),
           page,
           pageSize: PAGE_SIZE,
         })
@@ -120,7 +128,7 @@ function LowStock() {
     return () => {
       cancelled = true
     }
-  }, [filters, page])
+  }, [filters, page, sorter])
 
   // 预警集合、关键字与状态筛选全部由后端处理，前端不再二次过滤
   const handleSearch = (values) => {
@@ -167,11 +175,10 @@ function LowStock() {
       dataIndex: 'stock',
       key: 'stock',
       width: 130,
-      sorter: (firstProduct, secondProduct) => {
-        return (
-          Number(firstProduct.stock || 0) - Number(secondProduct.stock || 0)
-        )
-      },
+      // 排序下推后端：只发字段名，SQL 里按白名单换算成列，
+      // 对全部数据生效（原先的写法只排当前页）
+      sorter: true,
+      sortOrder: sortOrderOf(sorter, 'stock'),
       render: (stock) => (
         <strong className="low-stock-number">
           {Number(stock || 0)}
@@ -335,6 +342,13 @@ function LowStock() {
           rowKey="id"
           locale={{
             emptyText: <Empty description="目前没有需要预警的商品" />,
+          }}
+          onChange={(pagination, filters, nextSorter) => {
+            if (sorterChanged(sorter, nextSorter)) {
+              setPage(1)
+            }
+
+            setSorter(nextSorter)
           }}
           pagination={{
             current: page,
