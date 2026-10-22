@@ -1,16 +1,65 @@
-# React + Vite
+# 水果店商家管理系统 · 前端
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+AI 水果店商家管理系统的商家端页面：商品、库存、订单、发货、售后、客户、员工，以及一个能自然语言操作的 AI 助手。
 
-Currently, two official plugins are available:
+## 技术栈
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| 类别 | 选型 |
+| --- | --- |
+| 框架 | React 19 + Vite 8（rolldown） |
+| UI | Ant Design 6.5 |
+| 路由 | react-router 8 |
+| 图表 | ECharts 6 |
+| Markdown | react-markdown + remark-gfm（AI 回复渲染用） |
+| Lint | oxlint |
 
-## React Compiler
+## 跑起来
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # 产物在 dist/
+```
 
-## Expanding the Oxlint configuration
+后端默认在 `8080`。开发态走 `vite.config.js` 里的代理；生产态用 nginx 把 `/api/` 反代到 `8080` 并剥掉 `/api` 前缀。
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+cp .env.example .env    # 需要改后端地址时才用
+```
+
+## 目录结构
+
+```
+src/
+├── main.jsx              入口，antd App 容器挂在最外层
+├── merchant/
+│   ├── api/              每个业务模块一个文件，统一走 utils/request.js
+│   ├── pages/            10 个页面模块：dashboard / products / inventory /
+│   │                     orders / shipping / afterSales / customers /
+│   │                     employees / aiAssistant / login
+│   ├── layout/           侧边栏 + 顶栏（通知、头像）
+│   └── utils/            request.js、imageAddress.js
+└── database/mysql/       建表 + 种子数据脚本
+```
+
+## 约定
+
+**接口层**
+- 后端统一返回 `{ code, msg, data }`，`code !== 1` 抛错；`msg === 'NOT_LOGIN'` 清本地鉴权并跳登录。
+- 鉴权头是 `token`，不是 `Authorization`，本地存 `localStorage['merchant_auth']`。
+- 错误提示统一 `error?.message || '兜底文案'`，不吞异常。
+
+**提示条**
+- `main.jsx` 里用 `<AntdApp component={false}>` 包住整个应用，各页面用 `AntdApp.useApp()` 取 `message`。
+- 不要用 `message.useMessage()` 在页面内挂 `contextHolder` —— 组件卸载时提示条会被一起带走，「保存成功后跳转」这种场景会看不见提示。
+
+**图片地址**
+- 一律走 `utils/imageAddress.js` 判断。它认 `/` 开头的站内相对路径，因为后端的本地兜底上传返回的是 `/api/uploads/...`，漏掉这条会把地址当文本塞进头像里。
+
+**角色**
+- 管理员判定每次从 `user.role` 现算，不读 localStorage 里缓存的 `accountType`。
+
+## 已知未做
+
+- 「重置员工密码」默认 `123456`，硬编码在前端，且没有强制首次改密。
+- 列表页部分列头的排序只对当前页有效，全量排序需要后端加排序参数。
