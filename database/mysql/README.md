@@ -112,3 +112,12 @@ SOURCE 07_add_user_profile_columns.sql;
 
 接口统一使用库存售罄值 `out`。当前前端商品筛选仍使用 `empty`，联调时需要映射为 `out`。
 
+
+## 密码存储（2026-10-26 起）
+
+- 新写入的密码（注册 / 新增员工 / 改密 / 管理员重置）一律为 **BCrypt**：
+  `password_hash` 存 60 位 `$2…` 哈希（自带随机盐），`password_salt` 置空串（列 NOT NULL，仅占位）。
+- 存量的 `SHA2(salt + 明文, 256)` 账号**无需刷库**：登录校验通过时由后端
+  （`EmpServiceImpl.login`）当场重写为 BCrypt 并清空盐值，每个账号登录一次即完成迁移。
+- 两种摘要靠 `password_hash` 是否以 `$2` 开头区分，不需要额外的算法标识列。
+  `password_hash CHAR(64)` 恰好容纳 60 位 BCrypt 哈希，**无表结构变更**。
