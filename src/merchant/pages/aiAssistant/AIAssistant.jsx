@@ -42,7 +42,7 @@ import {
   getAIConversation,
   getAISessionList,
   getAISuggestedPrompts,
-  sendAIMessage,
+  sendAIMessageStream,
 } from '../../api/aiAssistantApi'
 import {
   cancelAiAction,
@@ -72,6 +72,8 @@ function AIAssistant() {
   const messageListRef = useRef(null)
   // 乐观渲染消息的临时 ID 自增序号，避免同一毫秒内连发时 key 冲突
   const pendingSeqRef = useRef(0)
+  // 进行中的流式请求控制器：组件卸载时中断，避免对已离开的页面继续 setState
+  const streamAbortRef = useRef(null)
 
   const [suggestedPrompts, setSuggestedPrompts] =
     useState([])
@@ -80,6 +82,9 @@ function AIAssistant() {
   const [inputValue, setInputValue] = useState('')
   const [loading, setLoading] = useState(true)
   const [sending, setSending] = useState(false)
+  // 流式回复是否还没吐出第一个字：为 true 时展示「正在分析经营数据……」，
+  // 第一个增量到达后就交给占位气泡实时渲染，两个指示不并存
+  const [waitingFirstToken, setWaitingFirstToken] = useState(false)
   const [clearing, setClearing] = useState(false)
   const [creating, setCreating] = useState(false)
   const [historyOpen, setHistoryOpen] = useState(false)
@@ -92,6 +97,13 @@ function AIAssistant() {
     useState(null)
   const [confirmingActionId, setConfirmingActionId] = useState(null)
   const [cancellingActionId, setCancellingActionId] = useState(null)
+
+  // 组件卸载时中断进行中的流式请求，避免对已离开的页面继续渲染增量
+  useEffect(() => {
+    return () => {
+      streamAbortRef.current?.abort()
+    }
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -188,17 +200,52 @@ function AIAssistant() {
       actionProposalId: null,
       createdAt: formatLocalDateTime(new Date()),
     }
+    // AI 回复的占位气泡：增量到达时往里追加，done 后被服务端消息列表整体替换
+    const assistantPlaceholderId = `pending-a-${pendingSeqRef.current}`
+    const assistantPlaceholder = {
+      id: assistantPlaceholderId,
+      role: 'assistant',
+      content: '',
+      actionProposalId: null,
+      createdAt: formatLocalDateTime(new Date()),
+      streaming: true,
+    }
+
+    const abortController = new AbortController()
+    streamAbortRef.current = abortController
 
     try {
       setSending(true)
+      setWaitingFirstToken(true)
       setInputValue('')
-      setConversation((prev) => [...prev, pendingMessage])
+      setConversation((prev) => [
+        ...prev,
+        pendingMessage,
+        assistantPlaceholder,
+      ])
 
-      const nextConversation = await sendAIMessage(content)
+      const { messages } = await sendAIMessageStream(content, {
+        signal: abortController.signal,
+        onDelta: (delta) => {
+          setWaitingFirstToken(false)
+          setConversation((prev) =>
+            prev.map((item) =>
+              item.id === assistantPlaceholderId
+                ? { ...item, content: item.content + delta }
+                : item,
+            ),
+          )
+        },
+      })
 
-      // 用服务端返回的完整列表替换，临时消息随之被真实的用户消息取代
-      setConversation(nextConversation)
+      // 用服务端返回的完整列表替换，两条临时消息随之被真实记录取代
+      setConversation(messages)
     } catch (error) {
+      if (error?.name === 'AbortError') {
+        // 组件卸载触发的中断：不需要任何 UI 处理
+        return
+      }
+
       console.error('发送 AI 消息失败：', error)
       messageApi.error(
         error?.message || '消息发送失败，请稍后重试',
@@ -214,7 +261,11 @@ function AIAssistant() {
         // 让商家可以直接重发，而不是以为已经发出去了。
         console.error('重新同步 AI 会话失败：', syncError)
         setConversation((prev) =>
-          prev.filter((item) => item.id !== pendingId),
+          prev.filter(
+            (item) =>
+              item.id !== pendingId &&
+              item.id !== assistantPlaceholderId,
+          ),
         )
 
         if (!presetContent) {
@@ -222,7 +273,9 @@ function AIAssistant() {
         }
       }
     } finally {
+      streamAbortRef.current = null
       setSending(false)
+      setWaitingFirstToken(false)
     }
   }
 
@@ -365,7 +418,7 @@ function AIAssistant() {
           <div>
             <div
               style={{
-                color: '#1d2939',
+                color: 'var(--color-text-title)',
                 fontWeight: 600,
               }}
             >
@@ -375,7 +428,7 @@ function AIAssistant() {
             <div
               style={{
                 marginTop: 4,
-                color: '#98a2b3',
+                color: 'var(--color-text-faint)',
                 fontSize: 12,
               }}
             >
@@ -620,7 +673,16 @@ function AIAssistant() {
                             )}
                           </div>
 
-                          <div className="ai-message-bubble">
+                          <div
+                            className={[
+                              'ai-message-bubble',
+                              isAssistant && item.streaming
+                                ? 'ai-message-streaming'
+                                : '',
+                            ]
+                              .filter(Boolean)
+                              .join(' ')}
+                          >
                             {isAssistant ? (
                               <div className="ai-message-markdown">
                                 <ReactMarkdown
@@ -685,7 +747,9 @@ function AIAssistant() {
                   })
                 )}
 
-                {sending && (
+                {/* 流式模式下首个增量到达后，占位气泡开始实时渲染，
+                    这里的「正在分析」指示就不再出现，两者不并存 */}
+                {sending && waitingFirstToken && (
                   <div className="ai-message-row ai-message-assistant">
                     <Avatar
                       className="ai-message-avatar"

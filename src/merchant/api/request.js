@@ -1,7 +1,9 @@
 const BASE_URL = '/api'
 const AUTH_STORAGE_KEY = 'merchant_auth'
 
-function getToken() {
+// 流式接口（SSE）不走 request() 封装，需要自行取 token / 处理掉线，
+// 这两个导出就是为它们准备的，普通接口请继续用下面的 get/post 包装
+export function getToken() {
   try {
     const storedAuth = localStorage.getItem(AUTH_STORAGE_KEY)
 
@@ -19,7 +21,9 @@ function getToken() {
   }
 }
 
-function clearAuthAndRedirect() {
+export const API_BASE_URL = BASE_URL
+
+export function clearAuthAndRedirect() {
   localStorage.removeItem(AUTH_STORAGE_KEY)
 
   if (window.location.pathname !== '/login') {
