@@ -565,7 +565,7 @@ function AfterSalesDetail() {
         okButtonProps={{
           danger: currentAction?.danger,
         }}
-        maskClosable={!submitting}
+        mask={{ closable: !submitting }}
         closable={!submitting}
         onOk={handleConfirmAction}
         onCancel={closeActionModal}

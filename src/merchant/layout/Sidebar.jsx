@@ -1,5 +1,4 @@
 import {
-  AppstoreOutlined,
   BarChartOutlined,
   BoxPlotOutlined,
   CarOutlined,
@@ -13,6 +12,7 @@ import {
 import { Menu } from 'antd'
 import { useLocation, useNavigate } from 'react-router'
 
+import LogoMark from '../components/LogoMark'
 import { isMerchantAdmin } from '../utils/authStorage'
 
 // 左侧菜单配置
@@ -86,7 +86,7 @@ function Sidebar() {
   return (
     <aside className="merchant-sidebar">
       <div className="merchant-logo">
-        <AppstoreOutlined className="merchant-logo-icon" />
+        <LogoMark className="merchant-logo-mark" />
 
         <div>
           <div className="merchant-logo-title">

@@ -10,24 +10,24 @@
 .customer-detail-card,
 .customer-detail-stat-card {
   height: 100%;
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  box-shadow: 0 2px 8px rgba(21, 38, 28, 0.06);
 }
 
 .customer-detail-card .ant-card-head-title {
-  color: #1d2939;
+  color: var(--color-text-title);
   font-size: 17px;
   font-weight: 600;
 }
 
 .customer-detail-stat-card .ant-statistic-title {
   margin-bottom: 12px;
-  color: #667085;
+  color: var(--color-text-secondary);
 }
 
 .customer-detail-stat-card .ant-statistic-content {
-  color: #1d2939;
+  color: var(--color-text-title);
   font-weight: 700;
 }
 
@@ -39,7 +39,7 @@
 
 .customer-detail-avatar {
   flex-shrink: 0;
-  background-color: #1677ff;
+  background-color: var(--color-primary);
   font-size: 30px;
   font-weight: 700;
 }
@@ -60,13 +60,13 @@
 
 .customer-detail-name-row h2 {
   margin: 0 8px 0 0;
-  color: #1d2939;
+  color: var(--color-text-title);
   font-size: 24px;
 }
 
 .customer-detail-profile-content p {
   margin: 0;
-  color: #667085;
+  color: var(--color-text-secondary);
 }
 
 .customer-detail-tags,
@@ -78,17 +78,17 @@
 }
 
 .customer-detail-amount {
-  color: #d92d20;
+  color: var(--color-danger);
   font-size: 17px;
 }
 
 .customer-detail-empty {
-  color: #98a2b3;
+  color: var(--color-text-faint);
 }
 
 .customer-detail-remark {
   margin: 0;
-  color: #475467;
+  color: var(--color-text-body);
   line-height: 1.8;
   white-space: pre-wrap;
 }
@@ -101,7 +101,7 @@
   .customer-detail-avatar {
     width: 64px !important;
     height: 64px !important;
-    font-size: 23px;
+    font-size: 24px;
     line-height: 64px !important;
   }
 

@@ -1,19 +1,19 @@
 .stock-record-card {
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  box-shadow: 0 2px 8px rgba(21, 38, 28, 0.06);
 }
 
 .stock-record-card .ant-card-head-title {
-  color: #1d2939;
+  color: var(--color-text-title);
   font-size: 17px;
   font-weight: 600;
 }
 
 .stock-record-quantity-increase {
-  color: #027a48;
+  color: var(--color-success);
 }
 
 .stock-record-quantity-decrease {
-  color: #b42318;
+  color: var(--color-danger);
 }

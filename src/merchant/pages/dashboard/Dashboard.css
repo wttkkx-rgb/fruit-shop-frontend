@@ -1,103 +1,67 @@
-#root {
-  width: 100%;
-}
+/* 数据总览页。在 .merchant-content 内渲染，页面留白与入场动效由全局层负责，
+   这里只管栅格分区与卡片细节。 */
 
 .dashboard-page {
   width: 100%;
-  min-height: 100vh;
-  padding: 32px;
-  box-sizing: border-box;
-  background-color: #f5f7fa;
-  color: #1f1f1f;
 }
 
-.dashboard-header {
+/* ---------- 经营数据卡片 ---------- */
+.stat-cards-section {
+  width: 100%;
   margin-bottom: 24px;
 }
 
-.dashboard-title {
-  margin: 0;
-  font-size: 30px;
-  line-height: 1.3;
-  font-weight: 700;
-  color: #1f1f1f;
-}
-
-.dashboard-description {
-  margin: 8px 0 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #667085;
-}
-
-/* 经营数据卡片区域 */
-.stat-cards-section {
-  width: 100%;
-}
-
-/* 单张经营数据卡片 */
 .stat-card {
   height: 100%;
-  border-radius: 12px;
-  border: 1px solid #edf0f5;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 0.22s var(--ease-out-expo),
+    box-shadow 0.22s var(--ease-out-expo);
 }
 
-/* 鼠标移动到卡片上 */
 .stat-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(31, 35, 41, 0.1);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
 }
 
-/* 卡片内部排版 */
+/* 统计卡：图标在上、数字在下 */
 .stat-card .ant-card-body {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 20px;
+  padding: 18px 20px;
 }
 
-/* 左侧图标 */
 .stat-card-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  border-radius: 12px;
-  background-color: #eaf7ef;
-  color: #259653;
-  font-size: 22px;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-control);
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+  font-size: 17px;
 }
 
-/* 右侧统计内容占满剩余空间 */
-.stat-card .ant-statistic {
-  flex: 1;
-}
-
-/* 卡片标题 */
 .stat-card .ant-statistic-title {
   margin-bottom: 6px;
-  color: #667085;
-  font-size: 14px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
 }
 
-/* 卡片数字 */
 .stat-card .ant-statistic-content {
-  color: #1d2939;
+  color: var(--color-text-title);
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
-/* 首页图表区域：销售趋势与订单状态布局 */
+/* ---------- 图表区：销售趋势 + 订单状态 ---------- */
 .dashboard-chart-section {
   display: flex;
   gap: 16px;
-  margin-top: 24px;
+  margin-bottom: 24px;
   align-items: stretch;
 }
 
@@ -113,9 +77,23 @@
 
 .dashboard-chart-card {
   height: 100%;
-  border-radius: 12px;
-  border: 1px solid #edf0f5;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.dashboard-chart-card .ant-card-body {
+  padding: 20px 24px;
+}
+
+.sales-chart-container {
+  width: 100%;
+  height: 280px;
+}
+
+.order-chart-container {
+  width: 100%;
+  height: 280px;
 }
 
 .chart-placeholder {
@@ -123,96 +101,57 @@
   align-items: center;
   justify-content: center;
   min-height: 280px;
-  color: #98a2b3;
-  background-color: #fafafa;
-  border-radius: 8px;
+  color: var(--color-text-faint);
+  background-color: var(--color-bg-subtle);
+  border-radius: var(--radius-control);
 }
 
-@media (max-width: 900px) {
-  .dashboard-chart-section {
-    flex-direction: column;
-  }
-
-  .sales-chart-area,
-  .order-chart-area {
-    width: 100%;
-  }
-}
-
-/* 销售趋势图表容器 */
-.sales-chart-container {
-  width: 100%;
-  height: 280px;
-}
-
-/* 订单状态环形图容器 */
-.order-chart-container {
-  width: 100%;
-  height: 280px;
-}
-
-/* 首页分析区域：热销商品排行与库存预警布局 */
+/* ---------- 分析区：热销排行 + 库存预警 ---------- */
 .dashboard-analysis-section {
   display: flex;
   gap: 16px;
-  margin-top: 24px;
+  margin-bottom: 24px;
   align-items: stretch;
 }
 
-/* 左侧热销商品排行，占两份宽度 */
 .product-ranking-area {
   flex: 2;
   min-width: 0;
 }
 
-/* 右侧库存预警，占一份宽度 */
 .stock-warning-area {
   flex: 1;
   min-width: 0;
 }
 
-/* 两个分析卡片的统一样式 */
 .dashboard-analysis-card {
   height: 100%;
-  border-radius: 12px;
-  border: 1px solid #edf0f5;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
 }
 
-/* 窗口较窄时，改成上下排列 */
-@media (max-width: 900px) {
-  .dashboard-analysis-section {
-    flex-direction: column;
-  }
-
-  .product-ranking-area,
-  .stock-warning-area {
-    width: 100%;
-  }
-}
-
-/* 首页最新订单区域 */
+/* ---------- 最新订单 ---------- */
 .dashboard-orders-section {
   width: 100%;
-  margin-top: 24px;
+  margin-bottom: 24px;
 }
 
 .dashboard-orders-card {
-  border-radius: 12px;
-  border: 1px solid #edf0f5;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
 }
 
-/* 首页 AI 经营分析区域 */
+/* ---------- AI 经营分析 ---------- */
 .dashboard-ai-section {
   width: 100%;
-  margin-top: 24px;
 }
 
 .dashboard-ai-card {
-  border-radius: 12px;
-  border: 1px solid #edf0f5;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
 }
 
 .ai-card-title {
@@ -224,30 +163,27 @@
   align-items: flex-start;
   gap: 10px;
   width: 100%;
-  color: #475467;
+  color: var(--color-text-body);
   line-height: 1.6;
 }
 
 .ai-insight-icon {
   margin-top: 4px;
-  color: #259653;
-  font-size: 16px;
+  color: var(--color-primary);
+  font-size: 14px;
 }
 
-/* 统计卡图标气泡 */
-.stat-card-icon {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  background: #e8f5ee;
-  color: #259653;
-  font-size: 18px;
-  margin-bottom: 12px;
-}
+/* ---------- 窄屏：分区从横排改纵排 ---------- */
+@media (max-width: 900px) {
+  .dashboard-chart-section,
+  .dashboard-analysis-section {
+    flex-direction: column;
+  }
 
-.dashboard-chart-card .ant-card-body {
-  padding: 20px 24px;
+  .sales-chart-area,
+  .order-chart-area,
+  .product-ranking-area,
+  .stock-warning-area {
+    width: 100%;
+  }
 }

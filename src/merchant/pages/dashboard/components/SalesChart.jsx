@@ -55,12 +55,39 @@ function SalesChart() {
     )
 
     const option = {
+      // 关闭图表自带动画：入场动效只保留页面级的一次编排（见 global.css），
+      // 分散的小动画反而显得廉价。
+      animation: false,
+
+      // 品牌配色：销售额走主绿，订单量用琥珀做功能区分。
+      // 不给 palette 的话 ECharts 落回默认蓝红，与整站绿调打架。
+      color: ['#1F7A45', '#C08A2E'],
+
+      textStyle: {
+        fontFamily:
+          "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei UI', sans-serif",
+      },
+
       tooltip: {
         trigger: 'axis',
+        backgroundColor: '#ffffff',
+        borderColor: '#E3EAE4',
+        borderWidth: 1,
+        padding: [8, 12],
+        textStyle: {
+          color: '#3F5548',
+          fontSize: 12,
+        },
+        extraCssText:
+          'box-shadow: 0 2px 6px rgba(21,38,28,0.06), 0 20px 48px -12px rgba(21,38,28,0.16); border-radius: 8px;',
       },
 
       legend: {
         data: ['销售额', '订单量'],
+        icon: 'roundRect',
+        itemWidth: 14,
+        itemHeight: 4,
+        textStyle: { color: '#5F7166', fontSize: 12 },
       },
 
       grid: {
@@ -75,16 +102,25 @@ function SalesChart() {
         type: 'category',
         boundaryGap: false,
         data: labels,
+        axisLine: { lineStyle: { color: '#D3DED6' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#5F7166', fontSize: 12 },
       },
 
       yAxis: [
         {
           type: 'value',
           name: '销售额（元）',
+          splitLine: { lineStyle: { color: '#EBF0EB' } },
+          axisLabel: { color: '#5F7166', fontSize: 12 },
+          nameTextStyle: { color: '#64766C', fontSize: 11 },
         },
         {
           type: 'value',
           name: '订单量（单）',
+          splitLine: { show: false },
+          axisLabel: { color: '#5F7166', fontSize: 12 },
+          nameTextStyle: { color: '#64766C', fontSize: 11 },
         },
       ],
 
@@ -94,7 +130,20 @@ function SalesChart() {
           type: 'line',
           smooth: true,
           data: salesAmounts,
-          areaStyle: {},
+          symbol: 'circle',
+          symbolSize: 5,
+          showSymbol: false,
+          lineStyle: { width: 2.5 },
+          areaStyle: {
+            color: {
+              type: 'linear',
+              x: 0, y: 0, x2: 0, y2: 1,
+              colorStops: [
+                { offset: 0, color: 'rgba(31, 122, 69, 0.16)' },
+                { offset: 1, color: 'rgba(31, 122, 69, 0)' },
+              ],
+            },
+          },
         },
         {
           name: '订单量',
@@ -102,6 +151,10 @@ function SalesChart() {
           smooth: true,
           yAxisIndex: 1,
           data: orderCounts,
+          symbol: 'circle',
+          symbolSize: 5,
+          showSymbol: false,
+          lineStyle: { width: 2.5 },
         },
       ],
     }

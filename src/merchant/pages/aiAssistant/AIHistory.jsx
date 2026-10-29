@@ -36,6 +36,7 @@ import {
   getAISessionById,
   getAISessionList,
 } from '../../api/aiAssistantApi'
+import { formatDateTime } from '../../utils/dateTime'
 import './AIAssistant.css'
 import './AIHistory.css'
 
@@ -230,7 +231,7 @@ function AIHistory() {
       title: '会话标题',
       dataIndex: 'title',
       key: 'title',
-      width: 240,
+      width: 200,
       fixed: 'left',
       render: (title) => (
         <div className="ai-history-title">
@@ -247,7 +248,7 @@ function AIHistory() {
     {
       title: '最近内容',
       key: 'preview',
-      width: 360,
+      width: 220,
       render: (_, session) => (
         <span className="ai-history-preview">
           {getMessagePreview(session)}
@@ -257,7 +258,7 @@ function AIHistory() {
     {
       title: '提问次数',
       key: 'questionCount',
-      width: 110,
+      width: 90,
       render: (_, session) => (
         <Tag color="blue">
           {getUserMessageCount(session)} 次
@@ -267,7 +268,7 @@ function AIHistory() {
     {
       title: '消息数量',
       key: 'messageCount',
-      width: 110,
+      width: 90,
       render: (_, session) =>
         `${(session.messages || []).length} 条`,
     },
@@ -275,18 +276,20 @@ function AIHistory() {
       title: '创建时间',
       dataIndex: 'createdAt',
       key: 'createdAt',
-      width: 180,
+      width: 150,
+      render: (value) => formatDateTime(value),
     },
     {
       title: '最近更新',
       dataIndex: 'updatedAt',
       key: 'updatedAt',
-      width: 180,
+      width: 150,
+      render: (value) => formatDateTime(value),
     },
     {
       title: '操作',
       key: 'action',
-      width: 250,
+      width: 150,
       fixed: 'right',
       render: (_, session) => (
         <Space size="small">
@@ -428,7 +431,7 @@ function AIHistory() {
             showSizeChanger: false,
             showTotal: (total) => `共 ${total} 个会话`,
           }}
-          scroll={{ x: 1450 }}
+          scroll={{ x: 1050 }}
         />
       </Card>
 

@@ -23,6 +23,7 @@ import {
 import { useNavigate } from 'react-router'
 
 import { getLowStockPage } from '../../api/inventoryApi'
+import { formatDateTime } from '../../utils/dateTime'
 import {
   sortOrderOf,
   sorterChanged,
@@ -154,27 +155,27 @@ function LowStock() {
       title: '商品编号',
       dataIndex: 'id',
       key: 'id',
-      width: 150,
+      width: 130,
       ellipsis: true,
     },
     {
       title: '商品名称',
       dataIndex: 'name',
       key: 'name',
-      width: 180,
+      width: 160,
     },
     {
       title: '商品分类',
       dataIndex: 'category',
       key: 'category',
-      width: 120,
+      width: 100,
       render: (category) => <Tag>{category || '未分类'}</Tag>,
     },
     {
       title: '当前库存',
       dataIndex: 'stock',
       key: 'stock',
-      width: 130,
+      width: 100,
       // 排序下推后端：只发字段名，SQL 里按白名单换算成列，
       // 对全部数据生效（原先的写法只排当前页）
       sorter: true,
@@ -189,14 +190,14 @@ function LowStock() {
       title: '预警状态',
       dataIndex: 'stock',
       key: 'warningStatus',
-      width: 130,
+      width: 110,
       render: (stock) => getWarningTag(stock),
     },
     {
       title: '商品状态',
       dataIndex: 'status',
       key: 'status',
-      width: 120,
+      width: 100,
       render: (status) => (
         <Tag color={status === 'onSale' ? 'green' : 'default'}>
           {status === 'onSale' ? '已上架' : '已下架'}
@@ -206,15 +207,14 @@ function LowStock() {
     {
       title: '更新时间',
       key: 'updatedAt',
-      width: 190,
-      render: (_, record) => {
-        return record.updatedAt || record.updateTime || '暂未记录'
-      },
+      width: 150,
+      render: (_, record) =>
+        formatDateTime(record.updatedAt || record.updateTime),
     },
     {
       title: '操作',
       key: 'action',
-      width: 220,
+      width: 140,
       fixed: 'right',
       render: (_, record) => (
         <Space size="small">
@@ -358,7 +358,7 @@ function LowStock() {
             onChange: setPage,
             showTotal: (count) => `共 ${count} 条预警数据`,
           }}
-          scroll={{ x: 1300 }}
+          scroll={{ x: 990 }}
         />
       </Card>
     </div>

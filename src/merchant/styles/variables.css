@@ -1,21 +1,62 @@
+/* ============================================================
+   设计令牌 · 「果园清早」
+   绿调暖中性色阶 + 分层阴影 + 语义色。所有页面样式一律引用
+   这里的变量，不允许再写死的 Tailwind/AntD 默认灰。
+   文本色全部按 WCAG ≥ 4.5:1 校准（白底实测值见注释）。
+   ============================================================ */
+
 :root {
-  --color-primary: #259653;
-  --color-primary-dark: #1d7a43;
-  --color-primary-bg: #e8f5ee;
-  --color-bg-page: #f5f7fa;
+  /* ---------- 品牌绿 ---------- */
+  --color-primary: #1f7a45;        /* 白底 5.35:1，白字在其上 5.35:1 */
+  --color-primary-dark: #1d6e3f;   /* hover / 强调文本 6.26:1 */
+  --color-primary-deeper: #175a35; /* active */
+  --color-primary-bg: #e7f3ea;     /* 选中态、浅绿容器 */
+  --color-primary-wash: #f2f9f4;   /* 行 hover、更浅的绿洗 */
+
+  /* ---------- 语义色（文本安全档） ---------- */
+  --color-success: #157e45;        /* 5.12:1 */
+  --color-warning: #9c6607;        /* 4.86:1 */
+  --color-danger: #be3b2b;         /* 5.45:1 */
+  --color-info: #2c6e9e;           /* 5.48:1 */
+  --color-success-bg: #e7f3ea;
+  --color-warning-bg: #f8efdc;
+  --color-danger-bg: #faeeea;
+  --color-info-bg: #e9f1f7;
+
+  /* ---------- 中性阶（绿调暖灰，替代 Tailwind slate） ---------- */
+  --color-text-title: #1c2b22;     /* 14.81:1 */
+  --color-text-body: #3f5548;      /* 8.06:1 */
+  --color-text-secondary: #5f7166; /* 5.20:1，说明/副标题 */
+  --color-text-faint: #64766c;     /* 4.83:1，时间戳等次级元信息 */
+
+  --color-bg-page: #f3f6f2;
   --color-bg-card: #ffffff;
-  --color-border: #edf0f5;
-  --color-text-title: #1d2939;
-  --color-text-body: #475467;
-  --color-text-secondary: #98a2b3;
-  --color-success: #16a34a;
-  --color-warning: #f59e0b;
-  --color-danger: #ef4444;
-  --color-info: #3b82f6;
+  --color-bg-soft: #f6f8f5;        /* 卡内分区、浅底块 */
+  --color-bg-subtle: #fafbf9;      /* 表头、更浅的底 */
+
+  --color-border: #e3eae4;
+  --color-border-strong: #d3ded6;  /* hover 边框、分隔强调 */
+  --color-divider: #ebf0eb;
+
+  /* ---------- 阴影（绿黑基调，带偏移的分层软影） ---------- */
+  --shadow-card: 0 1px 2px rgba(21, 38, 28, 0.05),
+    0 1px 3px rgba(21, 38, 28, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(21, 38, 28, 0.05),
+    0 10px 28px -6px rgba(21, 38, 28, 0.1);
+  --shadow-overlay: 0 2px 6px rgba(21, 38, 28, 0.06),
+    0 20px 48px -12px rgba(21, 38, 28, 0.16);
+  --focus-ring: 0 0 0 3px rgba(31, 122, 69, 0.16);
+
+  /* ---------- 圆角 / 间距 ---------- */
   --radius-card: 12px;
   --radius-control: 8px;
   --radius-small: 6px;
-  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.05);
-  --shadow-card-hover: 0 4px 12px rgba(16, 24, 40, 0.08);
   --space-page: 24px;
+
+  /* ---------- 滚动条 ---------- */
+  --color-scrollbar: #c7d2c9;
+  --color-scrollbar-hover: #a9b8ae;
+
+  /* ---------- 动效 ---------- */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }

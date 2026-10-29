@@ -28,3 +28,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# impeccable 设计工具的工作缓存，产物是 DESIGN.md / PRODUCT.md
+.impeccable/

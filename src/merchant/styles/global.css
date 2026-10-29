@@ -1,35 +1,56 @@
-/* 商家后台全局样式 */
+/* 商家后台全局样式（配合 variables.css 的设计令牌） */
 
-/* 页面内容区 */
+/* ---------- 页面内容区 ----------
+   唯一一次编排动效：路由切换时内容轻抬入场。
+   指数缓出、位移极小，尊重 prefers-reduced-motion（见 index.css）。 */
 .merchant-content {
   padding: var(--space-page);
+  animation: page-enter 0.26s var(--ease-out-expo) both;
 }
 
-/* 页头 */
+@keyframes page-enter {
+  from {
+    opacity: 0.4;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 页头 ---------- */
 .page-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .page-title {
   margin: 0;
   color: var(--color-text-title);
-  font-size: 20px;
-  font-weight: 700;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 .page-subtitle {
-  margin-top: 4px;
+  margin-top: 5px;
   color: var(--color-text-secondary);
   font-size: 13px;
 }
 
-/* 卡片统一 */
+/* ---------- 卡片统一 ---------- */
 .merchant-content .ant-card {
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s var(--ease-out-expo);
+}
+
+.merchant-content .ant-card:hover {
+  box-shadow: var(--shadow-card-hover);
 }
 
 .filter-card {
@@ -50,56 +71,69 @@
   margin-bottom: 16px;
 }
 
-/* 金额强调 */
+/* ---------- 金额强调（等宽数字由 index.css 统一接管） ---------- */
 .amount-text {
-  font-weight: 700;
+  font-weight: 650;
   color: var(--color-text-title);
 }
 
-/* 统计卡片 */
+/* ---------- 统计卡片 ---------- */
 .stat-card .ant-statistic-title {
   color: var(--color-text-secondary);
   font-size: 13px;
+  margin-bottom: 6px;
 }
 
 .stat-card .ant-statistic-content {
   color: var(--color-text-title);
-  font-weight: 700;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
-/* 表格统一 */
+/* ---------- 表格 ---------- */
 .merchant-content .ant-table-thead > tr > th {
-  background: #f9fafb;
-  color: var(--color-text-title);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-body);
+  font-size: 13px;
   font-weight: 600;
 }
 
-.merchant-content .ant-table-tbody > tr:hover > td {
-  background: #f8fdfa;
+.merchant-content .ant-table {
+  color: var(--color-text-body);
 }
 
-/* Tag 统一为圆角胶囊 */
+.merchant-content .ant-table-tbody > tr > td {
+  border-bottom-color: var(--color-divider);
+}
+
+.merchant-content .ant-table-tbody > tr:hover > td {
+  background: var(--color-primary-wash);
+}
+
+/* ---------- Tag / 分页 ---------- */
 .merchant-content .ant-tag {
   border-radius: var(--radius-small);
+  font-weight: 500;
 }
 
-/* 分页右对齐 */
 .merchant-content .ant-pagination {
   justify-content: flex-end;
   margin-top: 16px;
 }
 
-/* 滚动条 */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+/* ---------- 弹层与浮层：统一接入分层阴影 ---------- */
+.merchant-content .ant-modal .ant-modal-content {
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-overlay);
 }
 
-::-webkit-scrollbar-thumb {
-  background: #d0d5dd;
-  border-radius: 4px;
+.ant-dropdown .ant-dropdown-menu,
+.ant-popover .ant-popover-inner,
+.ant-select-dropdown {
+  box-shadow: var(--shadow-overlay);
 }
 
-::-webkit-scrollbar-track {
-  background: transparent;
+/* ---------- 表单细节 ---------- */
+.merchant-content .ant-form-item-label > label {
+  color: var(--color-text-body);
 }

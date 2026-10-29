@@ -3,6 +3,7 @@ import { Button, Card, Table, Tag } from 'antd'
 import { useNavigate } from 'react-router'
 
 import { getDashboardData } from '../../../api/dashboardApi'
+import { formatDateTime } from '../../../utils/dateTime'
 
 const statusNameMap = {
   pendingPayment: '待付款',
@@ -57,7 +58,9 @@ const columns = [
     title: '下单时间',
     dataIndex: 'time',
     key: 'time',
-  },
+      width: 150,
+    render: (value) => formatDateTime(value),
+},
 ]
 
 function RecentOrders() {

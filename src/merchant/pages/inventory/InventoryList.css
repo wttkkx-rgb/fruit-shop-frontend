@@ -7,7 +7,7 @@
   width: 100%;
   min-height: 100%;
   padding: 32px;
-  background-color: #f5f7fa;
+  background-color: var(--color-bg-soft);
 }
 
 .inventory-page-header {
@@ -19,14 +19,14 @@
 
 .inventory-page-title {
   margin: 0;
-  color: #1d2939;
-  font-size: 28px;
+  color: var(--color-text-title);
+  font-size: 26px;
   font-weight: 700;
 }
 
 .inventory-page-description {
   margin: 8px 0 0;
-  color: #667085;
+  color: var(--color-text-secondary);
   font-size: 14px;
 }
 
@@ -37,9 +37,9 @@
 .inventory-stat-card,
 .inventory-filter-card,
 .inventory-table-card {
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  box-shadow: 0 2px 8px rgba(21, 38, 28, 0.06);
 }
 
 .inventory-stat-card {
@@ -48,11 +48,11 @@
 
 .inventory-stat-card .ant-statistic-title {
   margin-bottom: 12px;
-  color: #667085;
+  color: var(--color-text-secondary);
 }
 
 .inventory-stat-card .ant-statistic-content {
-  color: #1d2939;
+  color: var(--color-text-title);
   font-weight: 700;
 }
 
@@ -74,7 +74,7 @@
 }
 
 .inventory-stock-danger {
-  color: #f04438;
+  color: var(--color-danger);
   font-weight: 600;
 }
 

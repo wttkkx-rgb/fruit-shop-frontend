@@ -2,18 +2,18 @@
 .ai-history-filter-card,
 .ai-history-table-card {
   height: 100%;
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  box-shadow: 0 2px 8px rgba(21, 38, 28, 0.06);
 }
 
 .ai-history-stat-card .ant-statistic-title {
   margin-bottom: 12px;
-  color: #667085;
+  color: var(--color-text-secondary);
 }
 
 .ai-history-stat-card .ant-statistic-content {
-  color: #1d2939;
+  color: var(--color-text-title);
   font-weight: 700;
 }
 
@@ -29,20 +29,20 @@
 
 .ai-history-title strong {
   overflow: hidden;
-  color: #1d2939;
+  color: var(--color-text-title);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .ai-history-avatar {
   flex-shrink: 0;
-  background-color: #1677ff;
+  background-color: var(--color-primary);
 }
 
 .ai-history-preview {
   display: block;
   overflow: hidden;
-  color: #667085;
+  color: var(--color-text-secondary);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -54,8 +54,8 @@
   margin-bottom: 24px;
   padding: 14px 16px;
   border-radius: 8px;
-  background-color: #f5f7fa;
-  color: #667085;
+  background-color: var(--color-bg-soft);
+  color: var(--color-text-secondary);
   font-size: 12px;
 }
 

@@ -6,7 +6,7 @@
   width: 100%;
   min-height: 100%;
   padding: 32px;
-  background-color: #f5f7fa;
+  background-color: var(--color-bg-soft);
 }
 
 .customer-page-header {
@@ -18,14 +18,14 @@
 
 .customer-page-title {
   margin: 0;
-  color: #1d2939;
-  font-size: 28px;
+  color: var(--color-text-title);
+  font-size: 26px;
   font-weight: 700;
 }
 
 .customer-page-description {
   margin: 8px 0 0;
-  color: #667085;
+  color: var(--color-text-secondary);
   font-size: 14px;
 }
 
@@ -33,18 +33,18 @@
 .customer-filter-card,
 .customer-table-card {
   height: 100%;
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  box-shadow: 0 2px 8px rgba(21, 38, 28, 0.06);
 }
 
 .customer-stat-card .ant-statistic-title {
   margin-bottom: 12px;
-  color: #667085;
+  color: var(--color-text-secondary);
 }
 
 .customer-stat-card .ant-statistic-content {
-  color: #1d2939;
+  color: var(--color-text-title);
   font-weight: 700;
 }
 
@@ -68,7 +68,7 @@
 
 .customer-avatar {
   flex-shrink: 0;
-  background-color: #1677ff;
+  background-color: var(--color-primary);
   font-size: 17px;
   font-weight: 600;
 }
@@ -82,7 +82,7 @@
 
 .customer-name {
   overflow: hidden;
-  color: #1d2939;
+  color: var(--color-text-title);
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -90,12 +90,12 @@
 
 .customer-phone,
 .customer-empty-text {
-  color: #98a2b3;
+  color: var(--color-text-faint);
   font-size: 12px;
 }
 
 .customer-total-spent {
-  color: #d92d20;
+  color: var(--color-danger);
 }
 
 @media (max-width: 760px) {

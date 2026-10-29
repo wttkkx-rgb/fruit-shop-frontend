@@ -6,7 +6,7 @@
   width: 100%;
   min-height: 100%;
   padding: 32px;
-  background-color: #f5f7fa;
+  background-color: var(--color-bg-soft);
 }
 
 .shipping-page-header {
@@ -18,14 +18,14 @@
 
 .shipping-page-title {
   margin: 0;
-  color: #1d2939;
-  font-size: 28px;
+  color: var(--color-text-title);
+  font-size: 26px;
   font-weight: 700;
 }
 
 .shipping-page-description {
   margin: 8px 0 0;
-  color: #667085;
+  color: var(--color-text-secondary);
   font-size: 14px;
 }
 
@@ -33,19 +33,19 @@
 .shipping-filter-card,
 .shipping-table-card {
   height: 100%;
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  box-shadow: 0 2px 8px rgba(21, 38, 28, 0.06);
 }
 
 .shipping-stat-card .ant-statistic-title,
 .shipping-progress-title {
   margin-bottom: 12px;
-  color: #667085;
+  color: var(--color-text-secondary);
 }
 
 .shipping-stat-card .ant-statistic-content {
-  color: #1d2939;
+  color: var(--color-text-title);
   font-weight: 700;
 }
 
@@ -62,7 +62,7 @@
 }
 
 .shipping-order-number {
-  color: #1677ff;
+  color: var(--color-primary);
   font-weight: 500;
 }
 
@@ -74,7 +74,7 @@
 
 .shipping-product-image {
   flex-shrink: 0;
-  background-color: #f5f7fa;
+  background-color: var(--color-bg-soft);
   font-size: 24px;
 }
 
@@ -88,7 +88,7 @@
 
 .shipping-product-name {
   overflow: hidden;
-  color: #1d2939;
+  color: var(--color-text-title);
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -96,12 +96,12 @@
 
 .shipping-product-spec,
 .shipping-customer span:last-child {
-  color: #98a2b3;
+  color: var(--color-text-faint);
   font-size: 12px;
 }
 
 .shipping-order-amount {
-  color: #d92d20;
+  color: var(--color-danger);
 }
 
 @media (max-width: 760px) {

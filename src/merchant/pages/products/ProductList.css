@@ -4,7 +4,7 @@
   width: 100%;
   min-height: 100%;
   padding: 32px;
-  background-color: #f5f7fa;
+  background-color: var(--color-bg-soft);
 }
 
 /* 商品页面顶部区域 */
@@ -19,7 +19,7 @@
 /* 商品页面标题 */
 .product-page-title {
   margin: 0;
-  color: #1d2939;
+  color: var(--color-text-title);
   font-size: 30px;
   line-height: 1.3;
   font-weight: 700;
@@ -28,7 +28,7 @@
 /* 商品页面说明文字 */
 .product-page-description {
   margin: 8px 0 0;
-  color: #667085;
+  color: var(--color-text-secondary);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -51,8 +51,8 @@
 /* 商品搜索和筛选区域 */
 .product-filter-card {
   border-radius: 12px;
-  border: 1px solid #edf0f5;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(21, 38, 28, 0.06);
 }
 
 .product-filter-form {
@@ -133,8 +133,8 @@
 
 .product-table-card {
   border-radius: 12px;
-  border: 1px solid #edf0f5;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 8px rgba(21, 38, 28, 0.06);
 }
 
 /* 商品表格中的模拟图片 */
@@ -142,6 +142,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #f5f7fa;
+  background-color: var(--color-bg-soft);
   font-size: 26px;
 }

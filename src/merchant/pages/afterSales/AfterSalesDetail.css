@@ -9,13 +9,13 @@
 
 .after-sales-detail-card {
   height: 100%;
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  box-shadow: 0 2px 8px rgba(21, 38, 28, 0.06);
 }
 
 .after-sales-detail-card .ant-card-head-title {
-  color: #1d2939;
+  color: var(--color-text-title);
   font-size: 17px;
   font-weight: 600;
 }
@@ -26,8 +26,8 @@
 }
 
 .after-sales-detail-amount {
-  color: #d92d20;
-  font-size: 18px;
+  color: var(--color-danger);
+  font-size: 17px;
 }
 
 .after-sales-detail-product {
@@ -39,8 +39,8 @@
 
 .after-sales-detail-product-image {
   flex-shrink: 0;
-  background-color: #f5f7fa;
-  font-size: 32px;
+  background-color: var(--color-bg-soft);
+  font-size: 30px;
 }
 
 .after-sales-detail-product-content {
@@ -48,12 +48,12 @@
   min-width: 0;
   flex-direction: column;
   gap: 7px;
-  color: #667085;
+  color: var(--color-text-secondary);
 }
 
 .after-sales-detail-product-content strong {
   overflow: hidden;
-  color: #1d2939;
+  color: var(--color-text-title);
   font-size: 17px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -77,22 +77,22 @@
 }
 
 .after-sales-timeline-item strong {
-  color: #1d2939;
+  color: var(--color-text-title);
 }
 
 .after-sales-timeline-item span {
-  color: #475467;
+  color: var(--color-text-body);
   line-height: 1.7;
 }
 
 .after-sales-timeline-item time {
-  color: #98a2b3;
+  color: var(--color-text-faint);
   font-size: 12px;
 }
 
 .after-sales-action-description {
   margin: 0 0 20px;
-  color: #667085;
+  color: var(--color-text-secondary);
   line-height: 1.7;
 }
 

@@ -16,6 +16,7 @@ import {
   updateProductStatus,
 } from '../../../api/productApi'
 import ProductImage from '../../../components/ProductImage'
+import { formatDateTime } from '../../../utils/dateTime'
 
 const PAGE_SIZE = 5
 
@@ -130,12 +131,13 @@ const createColumns = (handleToggleStatus, handleDelete) => [
     title: '更新时间',
     dataIndex: 'updateTime',
     key: 'updateTime',
-    width: 170,
+    width: 150,
+      render: (value) => formatDateTime(value),
   },
   {
     title: '操作',
     key: 'action',
-    width: 220,
+    width: 190,
     fixed: 'right',
     render: (_, record) => (
       <Space size="small">
@@ -287,7 +289,7 @@ function ProductTable({ filters }) {
           showSizeChanger: false,
           onChange: setPage,
         }}
-        scroll={{ x: 1200 }}
+        scroll={{ x: 1080 }}
       />
     </Card>
   )

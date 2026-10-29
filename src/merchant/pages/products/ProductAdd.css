@@ -13,13 +13,13 @@
 }
 
 .product-form-card {
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  box-shadow: 0 2px 8px rgba(21, 38, 28, 0.06);
 }
 
 .product-form-card .ant-card-head-title {
-  color: #1d2939;
+  color: var(--color-text-title);
   font-size: 17px;
   font-weight: 600;
 }
@@ -35,7 +35,7 @@
   gap: 8px;
   border: 0;
   background: transparent;
-  color: #667085;
+  color: var(--color-text-secondary);
   cursor: pointer;
 }
 
@@ -43,10 +43,10 @@
   display: flex;
   justify-content: flex-end;
   padding: 18px 24px;
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   background-color: #ffffff;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  box-shadow: 0 2px 8px rgba(21, 38, 28, 0.06);
 }
 
 @media (max-width: 700px) {

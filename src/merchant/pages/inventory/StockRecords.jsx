@@ -14,6 +14,7 @@ import { useNavigate, useParams } from 'react-router'
 
 import { getProductById } from '../../api/productApi'
 import { getStockRecordPage } from '../../api/inventoryApi'
+import { formatDateTime } from '../../utils/dateTime'
 import './InventoryList.css'
 import './StockRecords.css'
 
@@ -196,7 +197,8 @@ function StockRecords() {
       title: '变动时间',
       dataIndex: 'createdAt',
       key: 'createdAt',
-      width: 190,
+      width: 150,
+      render: (value) => formatDateTime(value),
     },
     {
       title: '调整方式',

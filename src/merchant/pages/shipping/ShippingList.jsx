@@ -24,6 +24,7 @@ import {
 import { useNavigate } from 'react-router'
 
 import { getShippingPage } from '../../api/shippingApi'
+import { formatDateTime } from '../../utils/dateTime'
 import ProductImage from '../../components/ProductImage'
 import './ShippingList.css'
 
@@ -148,7 +149,7 @@ function ShippingList() {
       title: '订单编号',
       dataIndex: 'orderNo',
       key: 'orderNo',
-      width: 190,
+      width: 160,
       fixed: 'left',
       render: (orderNo) => (
         <span className="shipping-order-number">{orderNo}</span>
@@ -158,7 +159,7 @@ function ShippingList() {
       title: '商品信息',
       dataIndex: 'products',
       key: 'products',
-      width: 260,
+      width: 185,
       render: (products = []) => {
         const firstProduct = products[0]
         const remainingCount = products.length - 1
@@ -190,7 +191,7 @@ function ShippingList() {
     {
       title: '收货人',
       key: 'customer',
-      width: 170,
+      width: 115,
       render: (_, record) => (
         <div className="shipping-customer">
           <span>{record.customerName}</span>
@@ -202,14 +203,14 @@ function ShippingList() {
       title: '收货地址',
       dataIndex: 'receiverAddress',
       key: 'receiverAddress',
-      width: 260,
+      width: 140,
       ellipsis: true,
     },
     {
       title: '订单金额',
       dataIndex: 'totalAmount',
       key: 'totalAmount',
-      width: 120,
+      width: 100,
       render: (amount) => (
         <strong className="shipping-order-amount">
           ¥{Number(amount || 0).toFixed(2)}
@@ -220,19 +221,20 @@ function ShippingList() {
       title: '发货状态',
       dataIndex: 'orderStatus',
       key: 'orderStatus',
-      width: 120,
+      width: 110,
       render: (status) => getShippingStatusTag(status),
     },
     {
       title: '下单时间',
       dataIndex: 'createdAt',
       key: 'createdAt',
-      width: 180,
+      width: 150,
+      render: (value) => formatDateTime(value),
     },
     {
       title: '操作',
       key: 'action',
-      width: 190,
+      width: 120,
       fixed: 'right',
       render: (_, record) => (
         <Space size="small">
@@ -366,7 +368,7 @@ function ShippingList() {
             onChange: setPage,
             showTotal: (count) => `共 ${count} 笔发货订单`,
           }}
-          scroll={{ x: 1400 }}
+          scroll={{ x: 1060 }}
         />
       </Card>
     </div>

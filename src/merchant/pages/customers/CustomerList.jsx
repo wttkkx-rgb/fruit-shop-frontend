@@ -24,6 +24,7 @@ import {
 import { useNavigate } from 'react-router'
 
 import { getCustomerPage } from '../../api/customerApi'
+import { formatDateTime } from '../../utils/dateTime'
 import {
   sortOrderOf,
   sorterChanged,
@@ -217,7 +218,7 @@ function CustomerList() {
     {
       title: '客户信息',
       key: 'customer',
-      width: 220,
+      width: 170,
       fixed: 'left',
       render: (_, customer) => (
         <div className="customer-profile">
@@ -237,20 +238,20 @@ function CustomerList() {
       title: '所在城市',
       dataIndex: 'city',
       key: 'city',
-      width: 130,
+      width: 95,
     },
     {
       title: '会员等级',
       dataIndex: 'memberLevel',
       key: 'memberLevel',
-      width: 130,
+      width: 95,
       render: (level) => getMemberLevelTag(level),
     },
     {
       title: '客户标签',
       dataIndex: 'tags',
       key: 'tags',
-      width: 230,
+      width: 140,
       render: (tags = []) => (
         <Space size={[4, 6]} wrap>
           {tags.length > 0 ? (
@@ -265,7 +266,7 @@ function CustomerList() {
       title: '订单数量',
       dataIndex: 'orderCount',
       key: 'orderCount',
-      width: 120,
+      width: 95,
       // 排序下推后端（订单数量是 orders 的聚合值，SQL 里 join 子查询算）
       sorter: true,
       sortOrder: sortOrderOf(sorter, 'orderCount'),
@@ -275,7 +276,7 @@ function CustomerList() {
       title: '累计消费',
       dataIndex: 'totalSpent',
       key: 'totalSpent',
-      width: 140,
+      width: 95,
       sorter: true,
       sortOrder: sortOrderOf(sorter, 'totalSpent'),
       render: (totalSpent) => (
@@ -288,19 +289,20 @@ function CustomerList() {
       title: '最近下单',
       dataIndex: 'lastOrderAt',
       key: 'lastOrderAt',
-      width: 180,
+      width: 150,
+      render: (value) => formatDateTime(value),
     },
     {
       title: '客户状态',
       dataIndex: 'status',
       key: 'status',
-      width: 110,
+      width: 95,
       render: (status) => getCustomerStatusTag(status),
     },
     {
       title: '操作',
       key: 'action',
-      width: 120,
+      width: 100,
       fixed: 'right',
       render: (_, customer) => (
         <Button
@@ -434,7 +436,7 @@ function CustomerList() {
             onChange: setPage,
             showTotal: (count) => `共 ${count} 位客户`,
           }}
-          scroll={{ x: 1350 }}
+          scroll={{ x: 1030 }}
         />
       </Card>
     </div>

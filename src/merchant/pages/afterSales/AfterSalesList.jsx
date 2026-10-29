@@ -23,6 +23,7 @@ import {
 import { useNavigate } from 'react-router'
 
 import { getAfterSalesPage } from '../../api/afterSalesApi'
+import { formatDateTime } from '../../utils/dateTime'
 import ProductImage from '../../components/ProductImage'
 import './AfterSalesList.css'
 
@@ -230,7 +231,7 @@ function AfterSalesList() {
       title: '售后编号',
       dataIndex: 'afterSalesNo',
       key: 'afterSalesNo',
-      width: 180,
+      width: 135,
       fixed: 'left',
       render: (afterSalesNo) => (
         <span className="after-sales-number">{afterSalesNo}</span>
@@ -240,13 +241,13 @@ function AfterSalesList() {
       title: '订单编号',
       dataIndex: 'orderNo',
       key: 'orderNo',
-      width: 180,
+      width: 135,
     },
     {
       title: '商品信息',
       dataIndex: 'product',
       key: 'product',
-      width: 250,
+      width: 155,
       render: (product) => (
         <div className="after-sales-product">
           <ProductImage
@@ -271,7 +272,7 @@ function AfterSalesList() {
     {
       title: '客户信息',
       key: 'customer',
-      width: 160,
+      width: 100,
       render: (_, record) => (
         <div className="after-sales-customer">
           <span>{record.customerName}</span>
@@ -283,14 +284,14 @@ function AfterSalesList() {
       title: '售后类型',
       dataIndex: 'afterSalesType',
       key: 'afterSalesType',
-      width: 120,
+      width: 92,
       render: (type) => getTypeTag(type),
     },
     {
       title: '退款金额',
       dataIndex: 'refundAmount',
       key: 'refundAmount',
-      width: 120,
+      width: 92,
       render: (amount) => (
         <strong className="after-sales-amount">
           ¥{Number(amount || 0).toFixed(2)}
@@ -301,19 +302,20 @@ function AfterSalesList() {
       title: '处理状态',
       dataIndex: 'status',
       key: 'status',
-      width: 120,
+      width: 92,
       render: (status) => getStatusTag(status),
     },
     {
       title: '申请时间',
       dataIndex: 'createdAt',
       key: 'createdAt',
-      width: 180,
+      width: 140,
+      render: (value) => formatDateTime(value),
     },
     {
       title: '操作',
       key: 'action',
-      width: 120,
+      width: 92,
       fixed: 'right',
       render: (_, record) => (
         <Button
@@ -442,7 +444,7 @@ function AfterSalesList() {
               setPageSize(nextPageSize)
             },
           }}
-          scroll={{ x: 1450 }}
+          scroll={{ x: 1033 }}
         />
       </Card>
     </div>

@@ -1,7 +1,6 @@
 import {
   IdcardOutlined,
   LockOutlined,
-  ShopOutlined,
   UserOutlined,
 } from '@ant-design/icons'
 import { Button, Card, Form, Input, Modal, Typography, message } from 'antd'
@@ -10,6 +9,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router'
 
 import { registerUser } from '../../api/authApi'
 import { changeOwnPassword } from '../../api/employeeApi'
+import LogoMark from '../../components/LogoMark'
 import {
   getMerchantAuth,
   isMerchantLoggedIn,
@@ -388,7 +388,7 @@ function Login() {
         <Card className="merchant-login-card">
         <div className="merchant-login-header">
           <div className="merchant-login-icon">
-            <ShopOutlined />
+            <LogoMark className="merchant-logo-mark" />
           </div>
 
           <Title level={2} className="merchant-login-title">
@@ -408,7 +408,8 @@ function Login() {
           </div>
 
           <div>
-            种子账号形如 fruit_user_01，密码形如 Fruit@012026
+            种子账号形如 <code>fruit_user_01</code>，密码形如{' '}
+            <code>Fruit@012026</code>
           </div>
 
           <div>
@@ -419,17 +420,18 @@ function Login() {
       </div>
 
       {/*
-        强制改密框：closable / maskClosable / keyboard 全部关掉，
+        强制改密框：closable / mask.closable / keyboard 全部关掉，
         点遮罩、按 Esc、点右上角都关不掉 —— 否则「强制」两个字没有意义。
         footer 直接用 null，把提交按钮放进表单里：
         只靠 cancelButtonProps 隐藏「取消」的话按钮还留在 DOM 里，
         既有被键盘 Tab 到的可能，也让「关不掉」这件事没法被测试证明。
+        antd v6 里 maskClosable 已废弃，改走 mask={{ closable: false }}。
       */}
       <Modal
         open={Boolean(forcedChangeUser)}
         title="请先修改登录密码"
         closable={false}
-        maskClosable={false}
+        mask={{ closable: false }}
         keyboard={false}
         footer={null}
       >

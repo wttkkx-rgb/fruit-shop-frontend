@@ -1,9 +1,9 @@
 /* 商品详情页面 */
 
 .product-detail-card {
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  box-shadow: 0 2px 8px rgba(21, 38, 28, 0.06);
 }
 
 .product-detail-summary {
@@ -12,7 +12,7 @@
   gap: 24px;
   margin-bottom: 32px;
   padding-bottom: 24px;
-  border-bottom: 1px solid #edf0f5;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .product-detail-image {
@@ -20,8 +20,8 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  background-color: #f5f7fa;
-  font-size: 56px;
+  background-color: var(--color-bg-soft);
+  font-size: 30px;
 }
 
 .product-detail-main {
@@ -30,34 +30,34 @@
 
 .product-detail-name {
   margin: 0 0 10px;
-  color: #1d2939;
+  color: var(--color-text-title);
   font-size: 26px;
   font-weight: 700;
 }
 
 .product-detail-subtitle {
   margin: 0 0 16px;
-  color: #667085;
+  color: var(--color-text-secondary);
   font-size: 14px;
   line-height: 1.6;
 }
 
 .product-detail-price {
-  color: #f04438;
-  font-size: 28px;
+  color: var(--color-danger);
+  font-size: 26px;
   font-weight: 700;
 }
 
 .product-detail-original-price {
   margin-left: 12px;
-  color: #98a2b3;
+  color: var(--color-text-faint);
   font-size: 14px;
   text-decoration: line-through;
 }
 
 .product-detail-description {
   margin: 0;
-  color: #475467;
+  color: var(--color-text-body);
   line-height: 1.8;
   white-space: pre-wrap;
 }
@@ -77,7 +77,7 @@
   }
 
   .product-detail-name {
-    font-size: 22px;
+    font-size: 21px;
   }
 
   .product-detail-price {

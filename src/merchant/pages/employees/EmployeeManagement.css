@@ -6,7 +6,7 @@
   width: 100%;
   min-height: 100%;
   padding: 32px;
-  background-color: #f5f7fa;
+  background-color: var(--color-bg-soft);
 }
 
 .employee-page-header {
@@ -18,14 +18,14 @@
 
 .employee-page-title {
   margin: 0;
-  color: #1d2939;
-  font-size: 28px;
+  color: var(--color-text-title);
+  font-size: 26px;
   font-weight: 700;
 }
 
 .employee-page-description {
   margin: 8px 0 0;
-  color: #667085;
+  color: var(--color-text-secondary);
   font-size: 14px;
 }
 
@@ -33,16 +33,16 @@
 .employee-filter-card,
 .employee-table-card {
   height: 100%;
-  border: 1px solid #edf0f5;
-  border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(31, 35, 41, 0.06);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 16px rgba(21, 38, 28, 0.06);
   transition: box-shadow 0.2s ease;
 }
 
 .employee-stat-card:hover,
 .employee-filter-card:hover,
 .employee-table-card:hover {
-  box-shadow: 0 8px 24px rgba(31, 35, 41, 0.1);
+  box-shadow: 0 8px 24px rgba(21, 38, 28, 0.1);
 }
 
 .employee-stat-body {
@@ -58,37 +58,37 @@
   flex-shrink: 0;
   width: 48px;
   height: 48px;
-  border-radius: 14px;
-  font-size: 20px;
+  border-radius: var(--radius-card);
+  font-size: 21px;
 }
 
 .employee-stat-icon-total {
-  background-color: #e8f0fe;
-  color: #1677ff;
+  background-color: var(--color-info-bg);
+  color: var(--color-primary);
 }
 
 .employee-stat-icon-active {
-  background-color: #ecfdf3;
-  color: #12b76a;
+  background-color: var(--color-primary-wash);
+  color: var(--color-primary);
 }
 
 .employee-stat-icon-inactive {
-  background-color: #fef3f2;
-  color: #f04438;
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
 }
 
 .employee-stat-icon-manager {
-  background-color: #f4f3ff;
-  color: #7a5af8;
+  background-color: var(--color-info-bg);
+  color: var(--color-info);
 }
 
 .employee-stat-card .ant-statistic-title {
   margin-bottom: 12px;
-  color: #667085;
+  color: var(--color-text-secondary);
 }
 
 .employee-stat-card .ant-statistic-content {
-  color: #1d2939;
+  color: var(--color-text-title);
   font-size: 26px;
   font-weight: 700;
 }
@@ -125,14 +125,14 @@
 
 .employee-profile-content strong {
   overflow: hidden;
-  color: #1d2939;
+  color: var(--color-text-title);
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .employee-profile-content span {
-  color: #98a2b3;
+  color: var(--color-text-faint);
   font-size: 12px;
 }
 
@@ -141,21 +141,21 @@
 }
 
 .employee-table-card .ant-table-tbody > tr:hover > td {
-  background-color: #f8fafc !important;
+  background-color: var(--color-bg-subtle) !important;
 }
 
 .employee-table-card .ant-card-head {
-  border-bottom: 1px solid #edf0f5;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .employee-table-card .ant-card-head-title {
-  color: #1d2939;
-  font-size: 16px;
+  color: var(--color-text-title);
+  font-size: 17px;
   font-weight: 600;
 }
 
 .employee-filter-card .ant-form-item-label > label {
-  color: #344054;
+  color: var(--color-text-body);
   font-weight: 500;
 }
 
@@ -183,13 +183,13 @@
   flex-direction: column;
   gap: 10px;
   margin-top: 12px;
-  color: #475467;
+  color: var(--color-text-body);
 }
 
 .employee-password-result strong {
   margin-left: 6px;
-  color: #d92d20;
-  font-size: 18px;
+  color: var(--color-danger);
+  font-size: 17px;
 }
 
 @media (max-width: 760px) {

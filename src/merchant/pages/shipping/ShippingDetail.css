@@ -8,13 +8,13 @@
 }
 
 .shipping-detail-card {
-  border: 1px solid #edf0f5;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+  box-shadow: 0 2px 8px rgba(21, 38, 28, 0.06);
 }
 
 .shipping-detail-card .ant-card-head-title {
-  color: #1d2939;
+  color: var(--color-text-title);
   font-size: 17px;
   font-weight: 600;
 }
@@ -31,8 +31,8 @@
 
 .shipping-detail-product-image {
   flex-shrink: 0;
-  background-color: #f5f7fa;
-  font-size: 25px;
+  background-color: var(--color-bg-soft);
+  font-size: 24px;
 }
 
 .shipping-detail-product-content {
@@ -44,19 +44,19 @@
 
 .shipping-detail-product-name {
   overflow: hidden;
-  color: #1d2939;
+  color: var(--color-text-title);
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .shipping-detail-product-spec {
-  color: #98a2b3;
+  color: var(--color-text-faint);
   font-size: 12px;
 }
 
 .shipping-detail-subtotal {
-  color: #d92d20;
+  color: var(--color-danger);
 }
 
 .shipping-detail-actions {
@@ -64,7 +64,7 @@
   justify-content: flex-end;
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid #edf0f5;
+  border-top: 1px solid var(--color-border);
 }
 
 .shipping-logistics-item {
@@ -74,15 +74,15 @@
 }
 
 .shipping-logistics-item strong {
-  color: #1d2939;
+  color: var(--color-text-title);
 }
 
 .shipping-logistics-item span {
-  color: #475467;
+  color: var(--color-text-body);
 }
 
 .shipping-logistics-item time {
-  color: #98a2b3;
+  color: var(--color-text-faint);
   font-size: 12px;
 }
 

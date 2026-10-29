@@ -23,6 +23,7 @@ import {
 import { useNavigate } from 'react-router'
 
 import { getOrderPage } from '../../api/orderApi'
+import { formatDateTime } from '../../utils/dateTime'
 import {
   sortOrderOf,
   sorterChanged,
@@ -237,7 +238,7 @@ function OrderList() {
       title: '订单编号',
       dataIndex: 'orderNo',
       key: 'orderNo',
-      width: 190,
+      width: 135,
       fixed: 'left',
       render: (orderNo) => <span className="order-number">{orderNo}</span>,
     },
@@ -245,7 +246,7 @@ function OrderList() {
       title: '商品信息',
       dataIndex: 'products',
       key: 'products',
-      width: 260,
+      width: 210,
       render: (products) => {
         const firstProduct = products[0]
         const remainingCount = products.length - 1
@@ -276,7 +277,7 @@ function OrderList() {
     {
       title: '客户信息',
       key: 'customer',
-      width: 170,
+      width: 130,
       render: (_, record) => (
         <div className="order-customer">
           <span>{record.customerName}</span>
@@ -288,7 +289,7 @@ function OrderList() {
       title: '订单金额',
       dataIndex: 'totalAmount',
       key: 'totalAmount',
-      width: 120,
+      width: 100,
       // 排序下推后端：对全部订单生效，原先只排当前页
       sorter: true,
       sortOrder: sortOrderOf(sorter, 'totalAmount'),
@@ -302,26 +303,27 @@ function OrderList() {
       title: '订单状态',
       dataIndex: 'orderStatus',
       key: 'orderStatus',
-      width: 130,
+      width: 100,
       render: (status) => getOrderStatusTag(status),
     },
     {
       title: '支付状态',
       dataIndex: 'paymentStatus',
       key: 'paymentStatus',
-      width: 120,
+      width: 100,
       render: (status) => getPaymentStatusTag(status),
     },
     {
       title: '下单时间',
       dataIndex: 'createdAt',
       key: 'createdAt',
-      width: 180,
+      width: 155,
+      render: (value) => formatDateTime(value),
     },
     {
       title: '操作',
       key: 'action',
-      width: 120,
+      width: 105,
       fixed: 'right',
       render: (_, record) => (
         <Button
@@ -455,7 +457,7 @@ function OrderList() {
             onChange: setPage,
             showTotal: (count) => `共 ${count} 笔订单`,
           }}
-          scroll={{ x: 1350 }}
+          scroll={{ x: 1035 }}
         />
       </Card>
     </div>
