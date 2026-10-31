@@ -125,6 +125,10 @@ const createColumns = (handleToggleStatus, handleDelete) => [
     title: '商品介绍',
     dataIndex: 'description',
     key: 'description',
+    // 原来只有 ellipsis 没有 width，antd 把剩下的空间分给它时只剩 60px，
+    // 连表头「商品介绍」自己都被截成「商...」。给足宽度后表头完整，
+    // 内容超长由 ellipsis 省略并在鼠标悬停时显示全文。
+    width: 150,
     ellipsis: true,
   },
   {
@@ -289,7 +293,7 @@ function ProductTable({ filters }) {
           showSizeChanger: false,
           onChange: setPage,
         }}
-        scroll={{ x: 1080 }}
+        scroll={{ x: 1170 }}
       />
     </Card>
   )

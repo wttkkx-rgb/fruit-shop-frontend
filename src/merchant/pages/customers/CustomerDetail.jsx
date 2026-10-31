@@ -297,10 +297,9 @@ function CustomerDetail() {
               className="customer-detail-avatar"
               src={hasAvatarAddress ? customer.avatar : undefined}
             >
-              {/* avatar 字段若是非图片内容（如外链文本），一律回退姓名首字：
-                  把长 URL 塞进圆形头像只会被裁成一个纯色块 */}
-              {!hasAvatarAddress &&
-                (customer.name?.slice(0, 1) || '客')}
+              {/* avatar 是 dicebear 外链，回得慢（实测 6s+）；src 与首字同时给，
+                  加载失败时 antd 会自动回退到这个首字，不会留一个空圆 */}
+              {customer.name?.slice(0, 1) || '客'}
             </Avatar>
 
             <div className="customer-detail-profile-content">

@@ -22,6 +22,7 @@ import {
   Tag,
 } from 'antd'
 import { useNavigate } from 'react-router'
+import { isImageAddress } from '../../utils/imageAddress'
 
 import { getCustomerPage } from '../../api/customerApi'
 import { formatDateTime } from '../../utils/dateTime'
@@ -220,19 +221,30 @@ function CustomerList() {
       key: 'customer',
       width: 170,
       fixed: 'left',
-      render: (_, customer) => (
-        <div className="customer-profile">
-          <Avatar size={46} className="customer-avatar">
-            {customer.avatar || customer.name?.slice(0, 1) || '客'}
-          </Avatar>
+      render: (_, customer) => {
+        // avatar 存的是 dicebear 的外链（实测要 6 秒以上才回，走代理直接失败），
+        // 所以 src 和姓名首字同时给：图能加载就显示图，超时或失败时 antd
+        // 会自己回退到 children。只给 src 不给 children 的话，加载不出来就是一片空圆。
+        const hasAvatar = isImageAddress(customer.avatar)
 
-          <div className="customer-profile-content">
-            <span className="customer-name">{customer.name}</span>
+        return (
+          <div className="customer-profile">
+            <Avatar
+              size={46}
+              className="customer-avatar"
+              src={hasAvatar ? customer.avatar : undefined}
+            >
+              {customer.name?.slice(0, 1) || '客'}
+            </Avatar>
 
-            <span className="customer-phone">{customer.phone}</span>
+            <div className="customer-profile-content">
+              <span className="customer-name">{customer.name}</span>
+
+              <span className="customer-phone">{customer.phone}</span>
+            </div>
           </div>
-        </div>
-      ),
+        )
+      },
     },
     {
       title: '所在城市',
