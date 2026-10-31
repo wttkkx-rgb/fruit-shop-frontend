@@ -34,16 +34,20 @@ import {
   createEmployee,
   deleteEmployee,
   getEmployeePage,
+  getEmployeeStatistics,
   resetEmployeePassword,
   updateEmployee,
   updateEmployeeStatus,
 } from '../../api/employeeApi'
 import {
-  ROLE_ADMIN,
   ROLE_EMPLOYEE,
   ROLE_OPTIONS,
   ROLE_STYLES,
 } from '../../utils/roles'
+import {
+  getMerchantUser,
+  updateMerchantUser,
+} from '../../utils/authStorage'
 import './EmployeeManagement.css'
 
 // 角色码与后端 RoleUtils 一致：只有 admin / employee 两种。
@@ -88,6 +92,14 @@ function EmployeeManagement() {
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(8)
 
+  // 顶部四张卡片走全库统计，与分页、当前页都没有关系
+  const [statistics, setStatistics] = useState({
+    total: 0,
+    activeCount: 0,
+    inactiveCount: 0,
+    adminCount: 0,
+  })
+
   const [employeeModalOpen, setEmployeeModalOpen] =
     useState(false)
 
@@ -107,13 +119,25 @@ function EmployeeManagement() {
     try {
       setLoading(true)
 
-      const data = await getEmployeePage({
-        page: targetPage,
-        pageSize: targetPageSize,
-      })
+      // 列表与统计分开取：统计接口挂了不该让整张表变空
+      const [listResult, statsResult] = await Promise.allSettled([
+        getEmployeePage({
+          page: targetPage,
+          pageSize: targetPageSize,
+        }),
+        getEmployeeStatistics(),
+      ])
 
-      setEmployeeList(data.rows)
-      setTotal(data.total)
+      if (listResult.status === 'rejected') {
+        throw listResult.reason
+      }
+
+      setEmployeeList(listResult.value.rows)
+      setTotal(listResult.value.total)
+
+      if (statsResult.status === 'fulfilled') {
+        setStatistics(statsResult.value)
+      }
     } catch (error) {
       console.error('加载员工列表失败：', error)
 
@@ -160,27 +184,6 @@ function EmployeeManagement() {
       )
     })
   }, [employeeList, filters])
-
-  const statistics = useMemo(() => {
-    const activeCount = filteredEmployeeList.filter(
-      (employee) => employee.status === 'active',
-    ).length
-
-    const inactiveCount = filteredEmployeeList.filter(
-      (employee) => employee.status === 'inactive',
-    ).length
-
-    const managerCount = filteredEmployeeList.filter(
-      (employee) => employee.role === ROLE_ADMIN,
-    ).length
-
-    return {
-      total,
-      activeCount,
-      inactiveCount,
-      managerCount,
-    }
-  }, [filteredEmployeeList, total])
 
   const handleSearch = (values) => {
     setFilters({
@@ -249,6 +252,20 @@ function EmployeeManagement() {
           editingEmployee.id,
           values,
         )
+
+        // 改的是自己时，同步本地那份登录用户信息 —— 右上角 Header
+        // 读的是 localStorage，不跟着更新就会出现「表格里改名了、
+        // 右上角还是旧名字，非得刷新页面」。
+        // 只同步姓名和登录账号：角色变更要重新登录才能拿到新令牌，
+        // 提前改缓存会让界面显示的权限和后端实际鉴权对不上。
+        const currentUser = getMerchantUser()
+
+        if (currentUser?.id === editingEmployee.id) {
+          updateMerchantUser({
+            name: values.name?.trim(),
+            username: values.username,
+          })
+        }
 
         messageApi.success('员工信息修改成功')
       } else {
@@ -399,7 +416,7 @@ function EmployeeManagement() {
     {
       title: '员工信息',
       key: 'employee',
-      width: 210,
+      width: 180,
       fixed: 'left',
 
       render: (_, employee) => (
@@ -427,7 +444,7 @@ function EmployeeManagement() {
       title: '账号状态',
       dataIndex: 'status',
       key: 'status',
-      width: 120,
+      width: 105,
 
       render: (status, employee) => (
         <Switch
@@ -444,13 +461,13 @@ function EmployeeManagement() {
       title: '登录账号',
       dataIndex: 'username',
       key: 'username',
-      width: 160,
+      width: 125,
     },
     {
       title: '职位',
       dataIndex: 'role',
       key: 'role',
-      width: 130,
+      width: 95,
 
       render: (role) => {
         const config = roleConfig[role] || {
@@ -467,13 +484,13 @@ function EmployeeManagement() {
       title: '入职日期',
       dataIndex: 'hireDate',
       key: 'hireDate',
-      width: 130,
+      width: 105,
     },
     {
       title: '最近登录',
       dataIndex: 'lastLoginAt',
       key: 'lastLoginAt',
-      width: 180,
+      width: 150,
 
       render: (lastLoginAt) =>
         formatDateTime(lastLoginAt),
@@ -481,7 +498,7 @@ function EmployeeManagement() {
     {
       title: '操作',
       key: 'action',
-      width: 230,
+      width: 235,
       fixed: 'right',
 
       render: (_, employee) => (
@@ -596,7 +613,7 @@ function EmployeeManagement() {
 
               <Statistic
                 title="管理员数量"
-                value={statistics.managerCount}
+                value={statistics.adminCount}
                 suffix="人"
               />
             </div>
@@ -681,7 +698,7 @@ function EmployeeManagement() {
           columns={columns}
           dataSource={filteredEmployeeList}
           scroll={{
-            x: 1650,
+            x: 995,
           }}
           pagination={{
             current: page,

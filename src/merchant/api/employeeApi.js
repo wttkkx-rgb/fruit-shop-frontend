@@ -59,6 +59,28 @@ export async function getEmployeeList() {
   return rows
 }
 
+/**
+ * 员工统计（全库口径），供列表页顶部四张卡片使用。
+ *
+ * <p>为什么要单独一个接口：原先四张卡片的数来自两个数据源 ——「员工总数」
+ * 取自后端分页 total（全库），「正常/停用/管理员」却是拿当前页那 8 条现算的，
+ * 于是页面上会出现「21 个员工、只有 8 个正常」，翻页还会跟着变。
+ */
+export async function getEmployeeStatistics() {
+  return get('/merchant/statistics')
+}
+
+/**
+ * 查询单个员工原始数据（不经过 normalizeEmployee，因为那边会丢掉 avatar）。
+ *
+ * <p>后端限制：普通员工只能查自己，管理员可查本店任意员工。
+ * 用途之一是让 Header 在页面加载时刷新一次右上角的姓名 / 头像 ——
+ * 别人的登录态里存的是「登录那一刻」的快照，改完名字不会自己变。
+ */
+export async function getEmployeeProfile(employeeId) {
+  return get(`/merchant/${employeeId}`)
+}
+
 export async function createEmployee(employeeValues) {
   // 后端 add 接口使用表单参数绑定（Emp emp），
   // 因此这里发送 application/x-www-form-urlencoded

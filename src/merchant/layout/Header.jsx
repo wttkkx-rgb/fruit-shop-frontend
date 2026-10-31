@@ -24,12 +24,16 @@ import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
 import {
+  AUTH_USER_CHANGED_EVENT,
   getMerchantUser,
   logoutMerchant,
   updateMerchantUser,
 } from '../utils/authStorage'
 import { getRoleLabel } from '../utils/roles'
-import { updateEmployeeProfile } from '../api/employeeApi'
+import {
+  getEmployeeProfile,
+  updateEmployeeProfile,
+} from '../api/employeeApi'
 import { upload } from '../api/request'
 import {
   getNotificationList,
@@ -105,6 +109,65 @@ function MerchantHeader() {
   const [avatarUrl, setAvatarUrl] = useState('')
 
   const [notifications, setNotifications] = useState([])
+
+  // 别处（员工管理页改自己的名字、改自己资料）更新了登录用户信息时，
+  // 重新读一遍 localStorage。不然右上角会一直显示登录那一刻的旧名字。
+  useEffect(() => {
+    const syncUser = () => setUser(getMerchantUser())
+
+    window.addEventListener(AUTH_USER_CHANGED_EVENT, syncUser)
+
+    return () =>
+      window.removeEventListener(
+        AUTH_USER_CHANGED_EVENT,
+        syncUser,
+      )
+  }, [])
+
+  // 挂载时向服务端要一次自己的最新资料。
+  // localStorage 里那份是「登录那一刻」的快照：改过名字、或管理员改了你的资料，
+  // 不重新登录它就永远不会变。这里静默刷新一次，失败也不打扰用户。
+  useEffect(() => {
+    const currentUser = getMerchantUser()
+
+    if (!currentUser?.id) {
+      return undefined
+    }
+
+    let cancelled = false
+
+    getEmployeeProfile(currentUser.id)
+      .then((profile) => {
+        if (cancelled || !profile) {
+          return
+        }
+
+        const patch = {}
+
+        if (profile.name && profile.name !== currentUser.name) {
+          patch.name = profile.name
+        }
+
+        // 后端 avatar 可能为 null，只有真的不同才写，避免无谓的事件广播
+        if (
+          profile.avatar !== undefined &&
+          profile.avatar !== currentUser.avatar
+        ) {
+          patch.avatar = profile.avatar || ''
+        }
+
+        if (Object.keys(patch).length > 0) {
+          updateMerchantUser(patch)
+        }
+      })
+      .catch((error) => {
+        console.warn('刷新登录用户资料失败：', error)
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   useEffect(() => {
     let cancelled = false

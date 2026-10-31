@@ -259,6 +259,19 @@ export function logoutMerchant() {
   localStorage.removeItem(MERCHANT_AUTH_KEY)
 }
 
+/**
+ * 登录用户信息变更的广播事件。
+ *
+ * <p>为什么需要它：右上角用户名由 Header 组件在挂载时读一次 localStorage，
+ * 之后就一直用自己那份 state。管理员在「员工管理」页改了自己的名字，
+ * 数据库和 localStorage 都更新了，Header 却毫不知情 —— 表现为「名字改了、
+ * 右上角还是旧的，非得刷新页面」。用一个全局事件把两者连起来。
+ *
+ * <p>用 window 事件而不是 Context，是因为改动方（员工管理页）和 Header
+ * 分处不同分支的组件树，中间隔着两层布局，加 Context 反而要动很多文件。
+ */
+export const AUTH_USER_CHANGED_EVENT = 'merchant-auth:user-changed'
+
 export function updateMerchantUser(userPatch) {
   const authData = getMerchantAuth()
 
@@ -277,6 +290,13 @@ export function updateMerchantUser(userPatch) {
   localStorage.setItem(
     MERCHANT_AUTH_KEY,
     JSON.stringify(updatedAuthData),
+  )
+
+  // 通知其他组件重新读取（右上角用户名、头像、角色标签都靠它同步）
+  window.dispatchEvent(
+    new CustomEvent(AUTH_USER_CHANGED_EVENT, {
+      detail: updatedAuthData.user,
+    }),
   )
 
   return updatedAuthData.user
