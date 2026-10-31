@@ -53,6 +53,16 @@ textarea {
   outline-offset: 2px;
 }
 
+/* 文本输入类例外:浏览器规范里输入框无论鼠标/键盘聚焦都命中 :focus-visible,
+   全局 outline 会在组件自身的边框外再画一圈,形成「内外两层框」
+   (AI 页输入框「聚焦分层」的根因)。输入框的聚焦指示由组件边框变色
+   承担(AntD 已有),这里用 !important 显式关闭——运行时注入的
+   组件样式与全局规则的层叠顺序不可控,必须强制 */
+textarea:focus-visible,
+input:focus-visible {
+  outline: none !important;
+}
+
 /* 数字一律等宽：表格、统计卡里的金额与数量不再随字符跳动 */
 .ant-table,
 .ant-statistic-content,
@@ -89,12 +99,18 @@ a {
   text-underline-offset: 3px;
 }
 
-/* 用户偏好减少动效时，一切过渡退场 */
+/* 用户偏好减少动效:只关掉我们自己编排的装饰动画。
+   ⚠️ 不能用 `* { animation-duration: 0.01ms }` 的全局覆盖——
+   AntD 弹层(rc-align)的对齐时序依赖动画帧,全局压零会让
+   下拉/日期面板永远停在屏幕外的预定位上(「点了看不到选项」的根因)。
+   AntD 组件自身的动效由组件库响应 reduced-motion,无需我们代劳。 */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .merchant-content {
+    animation: none;
+  }
+
+  .ai-message-streaming .ai-message-markdown::after,
+  .ai-cursor-blink {
+    animation: none;
   }
 }

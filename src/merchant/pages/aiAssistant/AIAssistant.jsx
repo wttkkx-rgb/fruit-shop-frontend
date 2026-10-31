@@ -19,20 +19,16 @@ import {
   App as AntdApp,
   Avatar,
   Button,
-  Card,
-  Col,
-  Empty,
   Input,
   Modal,
   Popconfirm,
-  Row,
   Space,
   Table,
-  Tag,
 } from 'antd'
 
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import { formatDateTime } from '../../utils/dateTime'
 
 import {
   activateAISession,
@@ -48,6 +44,7 @@ import {
   cancelAiAction,
   confirmAiAction,
 } from '../../api/aiActionApi'
+import LogoMark from '../../components/LogoMark'
 import './AIAssistant.css'
 
 /**
@@ -82,9 +79,6 @@ function AIAssistant() {
   const [inputValue, setInputValue] = useState('')
   const [loading, setLoading] = useState(true)
   const [sending, setSending] = useState(false)
-  // 流式回复是否还没吐出第一个字：为 true 时展示「正在分析经营数据……」，
-  // 第一个增量到达后就交给占位气泡实时渲染，两个指示不并存
-  const [waitingFirstToken, setWaitingFirstToken] = useState(false)
   const [clearing, setClearing] = useState(false)
   const [creating, setCreating] = useState(false)
   const [historyOpen, setHistoryOpen] = useState(false)
@@ -174,6 +168,15 @@ function AIAssistant() {
     ).length
   }, [conversation])
 
+  // 欢迎态:会话里只有(或没有)欢迎语、且不在发送中。
+  // 一旦发出第一条消息进入流式渲染,立即切回普通消息列表。
+  const isWelcomeConversation =
+    !loading &&
+    !sending &&
+    conversation.length <= 1 &&
+    (conversation.length === 0 ||
+      conversation[0]?.role === 'assistant')
+
   const handleSendMessage = async (presetContent) => {
     const content = String(
       presetContent ?? inputValue,
@@ -216,7 +219,6 @@ function AIAssistant() {
 
     try {
       setSending(true)
-      setWaitingFirstToken(true)
       setInputValue('')
       setConversation((prev) => [
         ...prev,
@@ -227,7 +229,6 @@ function AIAssistant() {
       const { messages } = await sendAIMessageStream(content, {
         signal: abortController.signal,
         onDelta: (delta) => {
-          setWaitingFirstToken(false)
           setConversation((prev) =>
             prev.map((item) =>
               item.id === assistantPlaceholderId
@@ -275,7 +276,6 @@ function AIAssistant() {
     } finally {
       streamAbortRef.current = null
       setSending(false)
-      setWaitingFirstToken(false)
     }
   }
 
@@ -433,7 +433,7 @@ function AIAssistant() {
               }}
             >
               {messages.length} 条消息 · {userCount} 次提问
-              · {session.updatedAt || '—'}
+              · {formatDateTime(session.updatedAt)}
             </div>
           </div>
         )
@@ -536,96 +536,120 @@ function AIAssistant() {
   }
 
   return (
-    <div className="ai-assistant-page ai-chat-layout">
-      <header className="ai-assistant-page-header">
-        <Space wrap className="ai-assistant-header-actions">
-          <Tag color="green" icon={<RobotOutlined />}>
-            AI 助手在线
-          </Tag>
+    <div className="ai-assistant-page">
+      <div className="ai-workbench">
+        {/* ---------- 左栏:推荐问题 ---------- */}
+        <aside className="ai-side-rail">
+          <div className="ai-rail-head">
+            <div className="ai-rail-title">推荐问题</div>
+            <Button
+              type="primary"
+              size="small"
+              icon={<PlusOutlined />}
+              loading={creating}
+              onClick={handleCreateConversation}
+            >
+              新会话
+            </Button>
+          </div>
 
-          <Button
-            icon={<HistoryOutlined />}
-            onClick={openHistory}
-          >
-            会话历史
-          </Button>
+          <div className="ai-prompt-list">
+            {suggestedPrompts.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="ai-prompt-item"
+                disabled={sending}
+                onClick={() =>
+                  handleSendMessage(item.prompt)
+                }
+              >
+                <strong>{item.title}</strong>
+                <span>{item.prompt}</span>
+              </button>
+            ))}
+          </div>
 
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            loading={creating}
-            onClick={handleCreateConversation}
-          >
-            新建会话
-          </Button>
-        </Space>
-      </header>
+        </aside>
 
-      <Row gutter={[24, 24]} align="stretch">
-        <Col xs={24} xl={7}>
-          <Card
-            className="ai-prompt-card"
-            title="推荐提问"
-            loading={loading}
-          >
-            <div className="ai-prompt-list">
-              {suggestedPrompts.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="ai-prompt-button"
-                  disabled={sending}
-                  onClick={() =>
-                    handleSendMessage(item.prompt)
-                  }
-                >
-                  <strong>{item.title}</strong>
-                  <span>{item.prompt}</span>
-                </button>
-              ))}
+        {/* ---------- 右侧:聊天面板 ---------- */}
+        <section className="ai-chat-panel">
+          <header className="ai-chat-head">
+            <div className="ai-chat-head-title">
+              <LogoMark className="ai-chat-head-mark" />
+              <div>
+                <div className="ai-chat-head-name">AI 经营顾问</div>
+                <div className="ai-chat-head-status">
+                  <span className="ai-online-dot" />
+                  在线 · 基于店铺真实数据回答
+                </div>
+              </div>
             </div>
-          </Card>
-        </Col>
 
-        <Col xs={24} xl={17}>
-          <Card
-            className="ai-chat-card"
-            title={
-              <Space>
-                <RobotOutlined />
-                AI 经营顾问
-              </Space>
-            }
-            extra={
-              <Space>
-                <span className="ai-conversation-count">
-                  已提问 {conversationCount} 次
-                </span>
+            <div className="ai-chat-head-actions">
+              <span className="ai-conversation-count">
+                已提问 {conversationCount} 次
+              </span>
 
-                <Popconfirm
-                  title="确认清空当前会话？"
-                  description="清空后将只保留欢迎消息。"
-                  okText="确认清空"
-                  cancelText="取消"
-                  onConfirm={handleClearConversation}
+              <Button
+                size="small"
+                icon={<HistoryOutlined />}
+                onClick={openHistory}
+              >
+                会话历史
+              </Button>
+
+              <Popconfirm
+                title="确认清空当前会话？"
+                description="清空后将只保留欢迎消息。"
+                okText="确认清空"
+                cancelText="取消"
+                onConfirm={handleClearConversation}
+              >
+                <Button
+                  size="small"
+                  icon={<ClearOutlined />}
+                  loading={clearing}
                 >
-                  <Button
-                    size="small"
-                    icon={<ClearOutlined />}
-                    loading={clearing}
-                  >
-                    清空会话
-                  </Button>
-                </Popconfirm>
-              </Space>
-            }
-          >
-            <div className="ai-chat-content">
-              <div ref={messageListRef} className="ai-message-list">
-                {!loading && conversation.length === 0 ? (
-                  <Empty description="暂无会话消息" />
-                ) : (
-                  conversation.map((item) => {
+                  清空
+                </Button>
+              </Popconfirm>
+            </div>
+          </header>
+
+          <div className="ai-chat-body">
+            <div ref={messageListRef} className="ai-message-list">
+              {/* 新会话的欢迎态:只有欢迎消息且未在发送时,
+                  用居中的引导页替代孤零零的一条欢迎语 */}
+              {!loading && isWelcomeConversation ? (
+                <div className="ai-welcome">
+                  <LogoMark className="ai-welcome-logo" />
+                  <h3>您好，我是您的 AI 经营顾问</h3>
+                  <p>
+                    基于店铺真实的销售、库存、订单与客户数据回答经营问题；
+                    需要调整时我会先给出提案，经你确认后才会执行。
+                  </p>
+
+                  {suggestedPrompts.length > 0 && (
+                    <div className="ai-welcome-chips">
+                      {suggestedPrompts.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          className="ai-welcome-chip"
+                          disabled={sending}
+                          onClick={() =>
+                            handleSendMessage(item.prompt)
+                          }
+                        >
+                          {item.title}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                conversation.map((item) => {
                     const isAssistant =
                       item.role === 'assistant'
 
@@ -658,9 +682,9 @@ function AIAssistant() {
                                 : '商家'}
                             </strong>
 
-                            <time>{item.createdAt}</time>
+                            <time>{formatDateTime(item.createdAt)}</time>
 
-                            {isAssistant && (
+                            {isAssistant && !item.streaming && (
                               <Button
                                 type="text"
                                 size="small"
@@ -684,13 +708,21 @@ function AIAssistant() {
                               .join(' ')}
                           >
                             {isAssistant ? (
-                              <div className="ai-message-markdown">
-                                <ReactMarkdown
-                                  remarkPlugins={[remarkGfm]}
-                                >
-                                  {item.content}
-                                </ReactMarkdown>
-                              </div>
+                              /* 流式占位:内容为空时在气泡内显示呼吸态的
+                                 「正在分析」,首字到达后替换为流式 Markdown */
+                              item.content ? (
+                                <div className="ai-message-markdown">
+                                  <ReactMarkdown
+                                    remarkPlugins={[remarkGfm]}
+                                  >
+                                    {item.content}
+                                  </ReactMarkdown>
+                                </div>
+                              ) : (
+                                <span className="ai-thinking-inline">
+                                  正在分析经营数据
+                                </span>
+                              )
                             ) : (
                               <div className="ai-message-text">
                                 {item.content}
@@ -699,6 +731,7 @@ function AIAssistant() {
                           </div>
 
                           {isAssistant &&
+                            !item.streaming &&
                             item.actionProposalId &&
                             item.actionProposalStatus === 'pending' && (
                               <div className="ai-action-card">
@@ -747,36 +780,17 @@ function AIAssistant() {
                   })
                 )}
 
-                {/* 流式模式下首个增量到达后，占位气泡开始实时渲染，
-                    这里的「正在分析」指示就不再出现，两者不并存 */}
-                {sending && waitingFirstToken && (
-                  <div className="ai-message-row ai-message-assistant">
-                    <Avatar
-                      className="ai-message-avatar"
-                      icon={<RobotOutlined />}
-                    />
-
-                    <div className="ai-message-body">
-                      <div className="ai-message-meta">
-                        <strong>AI 经营助手</strong>
-                      </div>
-
-                      <div className="ai-message-bubble ai-message-thinking">
-                        正在分析经营数据……
-                      </div>
-                    </div>
-                  </div>
-                )}
-
                 <div ref={messagesEndRef} />
               </div>
+            </div>
 
-              <div className="ai-chat-input-area">
+            <footer className="ai-chat-input-area">
+              <div className="ai-input-shell">
                 <Input.TextArea
                   value={inputValue}
-                  rows={4}
+                  autoSize={{ minRows: 2, maxRows: 5 }}
                   maxLength={500}
-                  showCount
+                  variant="borderless"
                   disabled={sending}
                   placeholder="例如：请分析当前库存风险，并给出补货建议"
                   onChange={(event) =>
@@ -786,8 +800,8 @@ function AIAssistant() {
                 />
 
                 <div className="ai-chat-input-footer">
-                  <span>
-                    Enter 发送，Shift + Enter 换行
+                  <span className="ai-input-count">
+                    {inputValue.length} / 500 · Enter 发送，Shift + Enter 换行
                   </span>
 
                   <Button
@@ -797,19 +811,19 @@ function AIAssistant() {
                     disabled={!inputValue.trim()}
                     onClick={() => handleSendMessage()}
                   >
-                    发送问题
+                    发送
                   </Button>
                 </div>
               </div>
-            </div>
-          </Card>
-        </Col>
-      </Row>
+            </footer>
+          </section>
+        </div>
 
       <Modal
         open={historyOpen}
         title="会话历史"
         width={760}
+        centered
         footer={null}
         onCancel={() => setHistoryOpen(false)}
       >

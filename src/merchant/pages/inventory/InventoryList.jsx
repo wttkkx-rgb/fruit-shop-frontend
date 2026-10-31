@@ -23,6 +23,7 @@ import {
 import { useNavigate } from 'react-router'
 
 import { getInventoryPage } from '../../api/inventoryApi'
+import { formatDateTime } from '../../utils/dateTime'
 import {
   sortOrderOf,
   sorterChanged,
@@ -229,7 +230,7 @@ function InventoryList() {
       key: 'updatedAt',
       width: 180,
       render: (_, record) =>
-        record.updatedAt || record.updateTime || '暂未记录',
+        formatDateTime(record.updatedAt || record.updateTime),
     },
     {
       title: '操作',

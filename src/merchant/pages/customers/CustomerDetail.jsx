@@ -26,7 +26,7 @@ import { useNavigate, useParams } from 'react-router'
 import { getCustomerById } from '../../api/customerApi'
 import './CustomerList.css'
 import './CustomerDetail.css'
-import { isImageAddress } from '../../utils/imageAddress'
+import { formatDateTime } from '../../utils/dateTime'
 
 const memberLevelConfig = {
   vip: {
@@ -192,7 +192,14 @@ function CustomerDetail() {
     )
   }
 
-  const hasAvatarAddress = isImageAddress(customer.avatar)
+  // 头像只信任站内上传与本地数据 URL：第三方生成头像服务（如 dicebear）
+  // 需要外网、离线时整站破图，配色也不受品牌约束——一律回退姓名首字
+  const hasAvatarAddress =
+    typeof customer.avatar === 'string' &&
+    (customer.avatar.startsWith('/api/uploads') ||
+      customer.avatar.startsWith('/uploads') ||
+      customer.avatar.startsWith('data:') ||
+      customer.avatar.startsWith('blob:'))
 
   const basicInformation = [
     {
@@ -223,12 +230,12 @@ function CustomerDetail() {
     {
       key: 'registeredAt',
       label: '注册时间',
-      children: customer.registeredAt || '暂未记录',
+      children: formatDateTime(customer.registeredAt),
     },
     {
       key: 'lastOrderAt',
       label: '最近下单',
-      children: customer.lastOrderAt || '暂未下单',
+      children: formatDateTime(customer.lastOrderAt),
     },
   ]
 
@@ -290,8 +297,10 @@ function CustomerDetail() {
               className="customer-detail-avatar"
               src={hasAvatarAddress ? customer.avatar : undefined}
             >
+              {/* avatar 字段若是非图片内容（如外链文本），一律回退姓名首字：
+                  把长 URL 塞进圆形头像只会被裁成一个纯色块 */}
               {!hasAvatarAddress &&
-                (customer.avatar || customer.name?.slice(0, 1) || '客')}
+                (customer.name?.slice(0, 1) || '客')}
             </Avatar>
 
             <div className="customer-detail-profile-content">

@@ -499,7 +499,7 @@ function AIHistory() {
                           : '商家'}
                       </strong>
 
-                      <time>{item.createdAt}</time>
+                      <time>{formatDateTime(item.createdAt)}</time>
                     </div>
 
                     <div className="ai-message-bubble">

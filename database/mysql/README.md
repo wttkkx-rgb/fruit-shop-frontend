@@ -121,3 +121,12 @@ SOURCE 07_add_user_profile_columns.sql;
   （`EmpServiceImpl.login`）当场重写为 BCrypt 并清空盐值，每个账号登录一次即完成迁移。
 - 两种摘要靠 `password_hash` 是否以 `$2` 开头区分，不需要额外的算法标识列。
   `password_hash CHAR(64)` 恰好容纳 60 位 BCrypt 哈希，**无表结构变更**。
+
+
+## AI 大模型运行时配置（2026-10-30 起）
+
+- `ai_model_config`（迁移 09）：单行表（id 恒为 1），保存管理员在「系统设置」页
+  配置的供应商地址 / 密钥 / 模型名 / 参数。保存即热切换，无需重启后端。
+- 读取优先级：表有记录 → 以表为准；无记录 → 回退环境变量
+  （`LLM_BASE_URL` / `LLM_API_KEY` / `LLM_MODEL` 等）。
+- `api_key` 为空串表示未配置密钥，AI 助手自动降级为本地规则分析。

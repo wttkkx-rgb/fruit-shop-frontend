@@ -13,6 +13,7 @@ import { useNavigate, useParams } from 'react-router'
 
 import { getProductById } from '../../api/productApi'
 import ProductImage from '../../components/ProductImage'
+import { formatDateTime } from '../../utils/dateTime'
 import './ProductList.css'
 import './ProductDetail.css'
 
@@ -199,12 +200,12 @@ function ProductDetail() {
     {
       key: 'createdAt',
       label: '创建时间',
-      children: product.createdAt || '暂未记录',
+      children: formatDateTime(product.createdAt),
     },
     {
       key: 'updatedAt',
       label: '更新时间',
-      children: product.updatedAt || product.updateTime || '暂未记录',
+      children: formatDateTime(product.updatedAt || product.updateTime),
     },
   ]
 

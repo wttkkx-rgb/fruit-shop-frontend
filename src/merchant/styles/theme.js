@@ -22,6 +22,30 @@ export const appTheme = {
     colorError: '#be3b2b',
     colorLink: '#1f7a45',
 
+    // ⚠️ 深主色的浅色阶必须显式给出:AntD 的 Bg/Border 是从主色自动派生的,
+    // 主色本身很深时派生出的「浅底」会是中灰绿(Alert/Tag 背景发暗的根因)。
+    // 以下取值与 variables.css 的 *-bg / *-bg 变量保持一致。
+    colorPrimaryBg: '#e7f3ea',
+    colorPrimaryBgHover: '#d3eadc',
+    colorPrimaryBorder: '#b7d9c2',
+    colorPrimaryBorderHover: '#9ccba9',
+    colorSuccessBg: '#e7f3ea',
+    colorSuccessBgHover: '#d3eadc',
+    colorSuccessBorder: '#b7d9c2',
+    colorSuccessBorderHover: '#9ccba9',
+    colorWarningBg: '#f8efdc',
+    colorWarningBgHover: '#f0e3c4',
+    colorWarningBorder: '#e3d3a8',
+    colorWarningBorderHover: '#d6c186',
+    colorErrorBg: '#faeeea',
+    colorErrorBgHover: '#f5dcd4',
+    colorErrorBorder: '#f0cabe',
+    colorErrorBorderHover: '#e5a99c',
+    colorInfoBg: '#e9f1f7',
+    colorInfoBgHover: '#d9e7f0',
+    colorInfoBorder: '#c2d7e5',
+    colorInfoBorderHover: '#a8c5da',
+
     // 绿调中性阶：文本全部经过对比度校准（白底实测 ≥4.5:1）
     colorTextBase: '#1c2b22',
     colorText: '#1c2b22',
@@ -58,14 +82,17 @@ export const appTheme = {
   },
   components: {
     Menu: {
+      // 侧栏走 AntD 暗色主题（Sidebar.jsx theme="dark"），
+      // 令牌与 variables.css 的 --color-sidebar-* 一一对应
       itemHeight: 40,
       itemMarginInline: 10,
       itemMarginBlock: 2,
       itemBorderRadius: 8,
-      itemColor: '#3f5548',
-      itemHoverBg: '#f2f9f4',
-      itemSelectedBg: '#e7f3ea',
-      itemSelectedColor: '#175a35',
+      darkItemBg: 'transparent',
+      darkItemColor: '#b8c7be',
+      darkItemHoverBg: 'rgba(255, 255, 255, 0.06)',
+      darkItemSelectedBg: '#1f7a45',
+      darkItemSelectedColor: '#ffffff',
       activeBarBorderWidth: 0,
     },
     Table: {

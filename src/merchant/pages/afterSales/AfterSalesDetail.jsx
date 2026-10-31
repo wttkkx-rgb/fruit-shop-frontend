@@ -34,6 +34,7 @@ import {
 import './AfterSalesList.css'
 import './AfterSalesDetail.css'
 import { isImageAddress } from '../../utils/imageAddress'
+import { formatDateTime } from '../../utils/dateTime'
 
 const typeConfig = {
   refundOnly: {
@@ -356,12 +357,12 @@ function AfterSalesDetail() {
     {
       key: 'createdAt',
       label: '申请时间',
-      children: afterSalesItem.createdAt,
+      children: formatDateTime(afterSalesItem.createdAt),
     },
     {
       key: 'updatedAt',
       label: '更新时间',
-      children: afterSalesItem.updatedAt,
+      children: formatDateTime(afterSalesItem.updatedAt),
     },
   ]
 

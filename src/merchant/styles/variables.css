@@ -57,6 +57,14 @@
   --color-scrollbar: #c7d2c9;
   --color-scrollbar-hover: #a9b8ae;
 
+  /* ---------- 深色侧栏（墨绿底，与纸面内容区形成明暗对比） ---------- */
+  --color-sidebar-bg: #14201a;
+  --color-sidebar-text: #b8c7be;       /* 普通菜单项，深底 ≈7:1 */
+  --color-sidebar-text-dim: #8fa096;   /* 副标题等次级信息 ≈4.9:1 */
+  --color-sidebar-text-active: #eaf6ee;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --color-sidebar-selected: #1f7a45;   /* 选中项：品牌绿实底 */
+
   /* ---------- 动效 ---------- */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }

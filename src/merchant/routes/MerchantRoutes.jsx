@@ -10,6 +10,7 @@ import CustomerList from '../pages/customers/CustomerList'
 import CustomerPreference from '../pages/customers/CustomerPreference'
 import Dashboard from '../pages/dashboard/Dashboard'
 import EmployeeManagement from '../pages/employees/EmployeeManagement'
+import Settings from '../pages/settings/Settings'
 import InventoryEdit from '../pages/inventory/InventoryEdit'
 import InventoryList from '../pages/inventory/InventoryList'
 import LowStock from '../pages/inventory/LowStock'
@@ -96,6 +97,15 @@ function MerchantRoutes() {
           element={
             <AdminRoute>
               <EmployeeManagement />
+            </AdminRoute>
+          }
+        />
+
+        <Route
+          path="settings"
+          element={
+            <AdminRoute>
+              <Settings />
             </AdminRoute>
           }
         />

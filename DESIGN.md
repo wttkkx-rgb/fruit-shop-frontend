@@ -18,6 +18,10 @@ colors:
   border: "#E3EAE4"
   border-strong: "#D3DED6"
   divider: "#EBF0EB"
+  sidebar-bg: "#14201A"
+  sidebar-text: "#B8C7BE"
+  sidebar-text-dim: "#8FA096"
+  sidebar-selected: "#1F7A45"
   success: "#157E45"
   warning: "#9C6607"
   danger: "#BE3B2B"
@@ -71,8 +75,10 @@ rounded:
   sm: "6px"
   md: "8px"
   lg: "12px"
+  logo: "9px"
   bubble: "14px"
   bubble-tail: "4px"
+  pill: "999px"
 spacing:
   page: "24px"
   section: "24px"
@@ -106,6 +112,7 @@ components:
 对比度是硬规则：正文与占位文本 ≥4.5:1（每个色值都在 `variables.css` 注释里标了实测值）。动效克制到只有一次编排——路由切换时内容轻抬入场（260ms，指数缓出），图表自带动画一律关闭。
 
 **Key Characteristics:**
+- 墨绿深色侧栏 × 纸面浅色内容区：整站第一眼的明暗对比
 - 绿调暖中性色阶（不是 Tailwind 默认灰）
 - 等宽数字（tabular-nums）贯穿所有表格与统计
 - 分层软影（带偏移），零偏移光晕被禁止
@@ -195,8 +202,11 @@ components:
 - 8px 圆角、叶脉线边框；聚焦 = 3px 品牌绿柔环（controlOutline）；光标 `caret-color` 品牌绿。
 
 ### Navigation
-- 侧栏菜单：40px 行高、10px 边距、8px 圆角；选中 = 浅绿章底 + 墨果园绿字（600），无左侧色条。
-- 顶栏：页题 17px/650 + 12px 雾灰副题（每页一段固定说明文案）。
+- **深色侧栏**（「墨绿夜幕」）：236px 宽，底色 #14201A 墨绿黑，与纸面内容区形成整站唯一的明暗大对比——这是布局上第一眼的识别点。
+  菜单行 40px、10px 边距、8px 圆角；普通项 #B8C7BE，hover 白色 6% 洗底；
+  **选中项 = 品牌绿实底 #1F7A45 + 白字**，整站唯一的实底绿块。
+- 品牌章在深底上带 1px 白色微描边；标题白字、副题雾灰。
+- 顶栏保持纸白：页题 17px/650 + 12px 雾灰副题（每页一段固定说明文案）。
 
 ### AI 聊天（签名组件）
 - 助手侧：品牌绿头像 + 白卡气泡（Markdown 渲染）；商家侧：深叶灰头像 + 深叶灰气泡白字——品牌绿只属于助手。

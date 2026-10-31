@@ -48,6 +48,7 @@ const pageTitles = {
   '/merchant/after-sales': '售后管理',
   '/merchant/customers': '客户管理 CRM',
   '/merchant/employees': '员工管理',
+  '/merchant/settings': '系统设置',
   '/merchant/ai-assistant': 'AI 经营助手',
 }
 
@@ -69,6 +70,8 @@ const pageDescriptions = {
     '查看客户消费、会员等级、复购情况和偏好标签。',
   '/merchant/employees':
     '管理员工账号、职位和登录状态。',
+  '/merchant/settings':
+    '切换 AI 大模型供应商、密钥与参数，保存后立即生效。',
   '/merchant/ai-assistant':
     '根据商品、库存、订单和客户数据获取经营分析与建议。',
 }

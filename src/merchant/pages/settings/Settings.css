@@ -1,0 +1,84 @@
+/* 系统设置页：单卡片表单，密度与全站一致。
+   入场动效由 .merchant-content 的全局编排负责，这里不重复。 */
+
+.settings-card {
+  max-width: 720px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.settings-card .ant-card-body {
+  padding: 24px 28px;
+}
+
+.settings-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+
+.settings-card-title {
+  color: var(--color-text-title);
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* 副标题独立成行占满宽度：与右侧状态标签分行，不再被挤得断词 */
+.settings-card-subtitle {
+  display: block;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-divider);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.settings-card-header-tags {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.settings-field-row {
+  display: flex;
+  gap: 24px;
+}
+
+.settings-field-row .ant-form-item {
+  flex: 1;
+}
+
+/* 数字输入框撑满所在列，不再右边留白 */
+.settings-field-row .ant-input-number {
+  width: 100%;
+}
+
+.settings-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 20px;
+  /* 通栏分隔线：此前挂在 inline 的按钮组上，只有一截 */
+  border-top: 1px solid var(--color-divider);
+}
+
+/* 温度滑杆不拉满整行：720px 容器下刻度间距失衡 */
+.settings-slider-item .ant-slider {
+  max-width: 460px;
+}
+
+.settings-test-result {
+  margin-top: 16px;
+}

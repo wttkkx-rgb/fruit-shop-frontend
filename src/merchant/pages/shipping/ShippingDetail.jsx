@@ -25,6 +25,7 @@ import {
   Timeline,
 } from 'antd'
 import { useNavigate, useParams } from 'react-router'
+import { formatDateTime } from '../../utils/dateTime'
 
 import {
   getShippingById,
@@ -253,7 +254,7 @@ function ShippingDetail() {
     {
       key: 'createdAt',
       label: '下单时间',
-      children: order.createdAt,
+      children: formatDateTime(order.createdAt),
     },
     {
       key: 'customerName',
@@ -347,7 +348,7 @@ function ShippingDetail() {
     {
       key: 'shippedAt',
       label: '发货时间',
-      children: order.shippedAt || '暂未记录',
+      children: formatDateTime(order.shippedAt),
     },
     {
       key: 'shippingRemark',

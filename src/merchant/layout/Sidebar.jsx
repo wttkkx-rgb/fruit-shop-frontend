@@ -5,6 +5,7 @@ import {
   CustomerServiceOutlined,
   ProductOutlined,
   RobotOutlined,
+  SettingOutlined,
   ShoppingCartOutlined,
   TeamOutlined,
   UsergroupAddOutlined,
@@ -59,6 +60,12 @@ const menuItems = [
     ownerOnly: true,
   },
   {
+    key: '/merchant/settings',
+    icon: <SettingOutlined />,
+    label: '系统设置',
+    ownerOnly: true,
+  },
+  {
     key: '/merchant/ai-assistant',
     icon: <RobotOutlined />,
     label: 'AI 经营助手',
@@ -101,6 +108,7 @@ function Sidebar() {
 
       <Menu
         mode="inline"
+        theme="dark"
         items={visibleMenuItems}
         selectedKeys={[location.pathname]}
         onClick={handleMenuClick}

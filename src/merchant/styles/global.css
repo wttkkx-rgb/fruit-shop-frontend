@@ -14,9 +14,12 @@
     transform: translateY(8px);
   }
 
+  /* 结尾必须是 none 而不是 translateY(0):fill-mode: both 会把终值
+     永久保留在元素上,一个非 none 的 transform 会让 rc-align 等定位库
+     把弹层算到视口外(设置页下拉「点了看不到选项」的根因) */
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 

@@ -25,6 +25,7 @@ import { useNavigate, useParams } from 'react-router'
 import { getProductById } from '../../api/productApi'
 import { adjustStock } from '../../api/inventoryApi'
 import ProductImage from '../../components/ProductImage'
+import { formatDateTime } from '../../utils/dateTime'
 import './InventoryList.css'
 import './InventoryEdit.css'
 
@@ -304,9 +305,9 @@ function InventoryEdit() {
               <span>更新时间</span>
 
               <strong className="inventory-product-stat-time">
-                {product.updatedAt ||
-                  product.updateTime ||
-                  '暂未记录'}
+                {formatDateTime(
+                  product.updatedAt || product.updateTime,
+                )}
               </strong>
             </div>
           </div>

@@ -1,226 +1,265 @@
+/* ============================================================
+   AI 经营助手 · 聊天工作台
+   布局:满高双栏 —— 左侧推荐问题栏 + 右侧聊天面板,
+   消息区内部滚动、输入区贴底,像真正的聊天产品而不是普通页面。
+   ============================================================ */
+
+/* 页面骨架:占满顶栏以下全部高度,整页不滚动 */
 .ai-assistant-page {
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  width: 100%;
-  min-height: 100%;
-  padding: 32px;
-  background-color: var(--color-bg-soft);
+  height: calc(100vh - 64px - 48px);
+  min-height: 560px;
 }
 
-/* 聊天页占满可视高度：对话框整体上移，消息区内部滚动，输入框常驻底部 */
-.ai-assistant-page.ai-chat-layout {
-  /* 顶部栏 72px + 内容区上下 padding 各 24px，
-     剩余高度正好填满可视区域，整个对话框完整可见 */
-  height: calc(100vh - 120px);
-  height: calc(100dvh - 120px);
-  min-height: 0;
+.ai-workbench {
+  display: flex;
+  flex: 1;
   gap: 16px;
-  padding: 0;
-}
-
-.ai-assistant-page.ai-chat-layout > .ant-row {
-  flex: 1;
-  min-height: 0;
-  /* 强制左右布局并让列拉伸到行高，防止内容把卡片撑高导致页面滚动 */
-  flex-wrap: nowrap !important;
-  align-items: stretch !important;
-}
-
-.ai-assistant-page.ai-chat-layout > .ant-row > .ant-col {
   min-height: 0;
 }
 
-/* 提示面板固定宽度，聊天区占满剩余宽度 */
-.ai-assistant-page.ai-chat-layout > .ant-row > .ant-col:first-child {
-  flex: 0 0 280px !important;
-  max-width: 280px !important;
-}
-
-.ai-assistant-page.ai-chat-layout > .ant-row > .ant-col:last-child {
-  flex: 1 1 0 !important;
-  max-width: none !important;
-  min-width: 0 !important;
-}
-
-.ai-assistant-page.ai-chat-layout .ai-prompt-card,
-.ai-assistant-page.ai-chat-layout .ai-chat-card {
+/* ---------- 左栏:推荐问题 ---------- */
+.ai-side-rail {
   display: flex;
   flex-direction: column;
-}
-
-.ai-assistant-page.ai-chat-layout .ai-prompt-card .ant-card-body,
-.ai-assistant-page.ai-chat-layout .ai-chat-card .ant-card-body {
-  flex: 1;
-  height: auto;
-  min-height: 0;
-}
-
-.ai-assistant-page.ai-chat-layout .ai-chat-card .ant-card-body {
-  display: flex;
-  flex-direction: column;
-}
-
-.ai-assistant-page.ai-chat-layout .ai-chat-content {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.ai-assistant-page.ai-chat-layout .ai-message-list {
-  flex: 1;
-}
-
-.ai-assistant-page.ai-chat-layout .ai-chat-input-area {
+  width: 256px;
   flex-shrink: 0;
-}
-
-.ai-assistant-page-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.ai-assistant-header-actions {
-  margin-left: auto;
-}
-
-.ai-assistant-page-title {
-  margin: 0;
-  color: var(--color-text-title);
-  font-size: 26px;
-  font-weight: 700;
-}
-
-.ai-assistant-page-description {
-  margin: 8px 0 0;
-  color: var(--color-text-secondary);
-  font-size: 14px;
-}
-
-.ai-assistant-stat-card,
-.ai-prompt-card,
-.ai-chat-card {
-  height: 100%;
+  min-height: 0;
+  background: var(--color-bg-card);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(21, 38, 28, 0.06);
+  border-radius: var(--radius-card);
 }
 
-.ai-assistant-stat-card .ant-statistic-title {
-  margin-bottom: 12px;
-  color: var(--color-text-secondary);
-}
-
-.ai-assistant-stat-card .ant-statistic-content {
-  color: var(--color-text-title);
-  font-weight: 700;
-}
-
-.ai-prompt-card .ant-card-body {
-  height: 620px;
-  padding: 16px;
+.ai-rail-head {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.ai-rail-title {
+  color: var(--color-text-title);
+  font-size: 14px;
+  font-weight: 650;
 }
 
 .ai-prompt-list {
-  display: flex;
   flex: 1;
   min-height: 0;
-  flex-direction: column;
-  gap: 12px;
   overflow-y: auto;
-  padding-right: 6px;
+  padding: 8px;
 }
 
-.ai-prompt-list::-webkit-scrollbar {
-  width: 6px;
-}
-
-.ai-prompt-list::-webkit-scrollbar-thumb {
-  border-radius: 4px;
-  background-color: var(--color-border-strong);
-}
-
-.ai-prompt-list::-webkit-scrollbar-track {
-  background-color: transparent;
-}
-
-.ai-prompt-button {
-  display: flex;
+/* 推荐问题:无边框列表项(替代原先六个描边盒子),整行可点 */
+.ai-prompt-item {
+  display: block;
   width: 100%;
-  flex-direction: column;
-  gap: 6px;
-  padding: 14px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-control);
-  background-color: #ffffff;
+  padding: 9px 10px;
   text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-control);
   cursor: pointer;
-  transition:
-    border-color 0.2s,
-    background-color 0.2s,
-    transform 0.2s;
+  transition: background 0.15s var(--ease-out-expo);
 }
 
-.ai-prompt-button:hover:not(:disabled) {
-  border-color: var(--color-primary);
-  background-color: var(--color-primary-wash);
-  transform: translateY(-1px);
+.ai-prompt-item + .ai-prompt-item {
+  margin-top: 2px;
 }
 
-.ai-prompt-button:disabled {
+.ai-prompt-item:hover:not(:disabled) {
+  background: var(--color-primary-wash);
+}
+
+.ai-prompt-item:disabled {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: 0.55;
 }
 
-.ai-prompt-button strong {
+.ai-prompt-item strong {
+  display: block;
+  color: var(--color-text-title);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ai-prompt-item span {
+  display: -webkit-box;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--color-text-faint);
+  font-size: 12px;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* ---------- 右侧:聊天面板 ---------- */
+.ai-chat-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.ai-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.ai-chat-head-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ai-chat-head-mark {
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+.ai-chat-head-name {
   color: var(--color-text-title);
   font-size: 14px;
+  font-weight: 650;
 }
 
-.ai-prompt-button span {
-  color: var(--color-text-secondary);
+.ai-chat-head-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1px;
+  color: var(--color-text-faint);
   font-size: 12px;
-  line-height: 1.6;
+}
+
+.ai-online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-success);
+  box-shadow: 0 0 0 3px rgba(21, 126, 69, 0.12);
+}
+
+.ai-chat-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .ai-conversation-count {
   color: var(--color-text-faint);
   font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 
-.ai-chat-card .ant-card-body {
-  height: 620px;
-  padding: 0;
-}
-
-.ai-chat-content {
-  display: flex;
-  height: 100%;
+/* ---------- 消息区:内部滚动 ---------- */
+.ai-chat-body {
+  flex: 1;
   min-height: 0;
+  display: flex;
   flex-direction: column;
+  background: var(--color-bg-soft);
 }
 
 .ai-message-list {
-  display: flex;
-  min-height: 0;
   flex: 1;
-  flex-direction: column;
-  gap: 12px;
+  min-height: 0;
   overflow-y: auto;
-  padding: 16px 20px;
-  background-color: var(--color-bg-subtle);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
+/* ---------- 欢迎态 ---------- */
+.ai-welcome {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.ai-welcome-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.ai-welcome h3 {
+  margin: 16px 0 0;
+  color: var(--color-text-title);
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.ai-welcome p {
+  max-width: 30em;
+  margin: 8px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.ai-welcome-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  max-width: 480px;
+}
+
+.ai-welcome-chip {
+  padding: 7px 14px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  color: var(--color-text-body);
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s var(--ease-out-expo),
+    color 0.15s var(--ease-out-expo),
+    background 0.15s var(--ease-out-expo);
+}
+
+.ai-welcome-chip:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+  background: var(--color-primary-wash);
+}
+
+.ai-welcome-chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* ---------- 消息行 ---------- */
 .ai-message-row {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
+  max-width: 100%;
 }
 
 .ai-message-user {
@@ -232,15 +271,15 @@
   background-color: var(--color-primary);
 }
 
-/* 用户侧用深墨绿而非品牌绿：与 AI 助手侧拉开层级，
-   品牌绿留给「店铺的大脑」，说话的人退后一步 */
+/* 用户侧用深墨绿而非品牌绿:与 AI 助手侧拉开层级,
+   品牌绿留给「店铺的大脑」,说话的人退后一步 */
 .ai-message-user .ai-message-avatar {
   background-color: var(--color-text-body);
 }
 
 .ai-message-body {
   display: flex;
-  max-width: 78%;
+  max-width: min(76%, 620px);
   flex-direction: column;
   gap: 4px;
 }
@@ -267,13 +306,18 @@
 }
 
 .ai-message-bubble {
-  padding: 8px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: 4px 14px 14px;
+  padding: 10px 14px;
+  border-radius: 4px 14px 14px 14px;
   background-color: #ffffff;
+  border: 1px solid var(--color-divider);
   color: var(--color-text-body);
-  line-height: 1.45;
-  white-space: pre-wrap;
+  line-height: 1.6;
+  /* ⚠️ 这里不能设 pre-wrap:react-markdown 的输出 HTML 在块元素之间
+     带有源码换行符(</p>
+<table>、</li>
+<li>),pre-wrap 会把每个
+     换行都渲染成真实空行,列表/段落间出现巨大空隙。
+     AI 侧的排版由 Markdown 规则负责;用户消息的换行在 .ai-message-text 保留 */
   word-break: break-word;
 }
 
@@ -284,157 +328,87 @@
   color: #ffffff;
 }
 
-.ai-message-thinking {
-  color: var(--color-text-secondary);
+/* 用户消息是纯文本(不走 Markdown),换行需要保留 */
+.ai-message-text {
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
-.ai-chat-input-area {
-  padding: 18px 20px;
-  border-top: 1px solid var(--color-border);
-  background-color: #ffffff;
+/* 气泡里的 Markdown:收紧段落与列表间距,贴近聊天排版。
+   ⚠️ GFM 的「松散列表」(条目间有空行)会给每个 li 套一层 <p>,
+   默认段落间距 + 列表外边距会把条目撑出巨大空隙,必须逐层压掉 */
+.ai-message-markdown > :first-child {
+  margin-top: 0;
 }
 
-.ai-chat-input-area .ant-input-textarea {
-  position: relative;
-}
-
-.ai-chat-input-area .ant-input-textarea textarea {
-  padding-bottom: 30px;
-}
-
-.ai-chat-input-area .ant-input-data-count {
-  right: 12px;
-  bottom: 6px;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.ai-chat-input-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 12px;
-}
-
-.ai-chat-input-footer span {
-  color: var(--color-text-faint);
-  font-size: 12px;
-}
-
-@media (max-width: 760px) {
-  .ai-assistant-page {
-    padding: 20px;
-  }
-
-  .ai-assistant-page-header {
-    flex-direction: column;
-  }
-
-  .ai-chat-card .ant-card-head {
-    align-items: flex-start;
-  }
-
-  .ai-chat-card .ant-card-head-wrapper {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .ai-chat-card .ant-card-extra {
-    margin-inline-start: 0;
-  }
-
-  .ai-chat-card .ant-card-body {
-    height: 600px;
-  }
-
-  .ai-prompt-card .ant-card-body {
-    height: 420px;
-  }
-
-  .ai-message-list {
-    padding: 18px 14px;
-  }
-
-  .ai-message-body {
-    max-width: 88%;
-  }
-
-  .ai-chat-input-area {
-    padding: 14px;
-  }
-
-  .ai-chat-input-footer {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .ai-chat-input-footer .ant-btn {
-    width: 100%;
-  }
-}
-
-/* 手机等极窄屏：隐藏左侧提示面板，聊天区占满整个宽度 */
-@media (max-width: 575px) {
-  .ai-assistant-page.ai-chat-layout > .ant-row > .ant-col:first-child {
-    display: none !important;
-  }
-}
-
-.ai-message-markdown {
-  font-size: 13px;
-  line-height: 1.4;
+.ai-message-markdown > :last-child {
+  margin-bottom: 0;
 }
 
 .ai-message-markdown p {
-  margin: 1px 0;
+  margin: 0 0 8px;
 }
 
-.ai-message-markdown table {
-  width: 100%;
-  margin: 3px 0;
-  border-collapse: collapse;
-  font-size: 12px;
+.ai-message-markdown p:last-child {
+  margin-bottom: 0;
 }
 
-.ai-message-markdown th,
-.ai-message-markdown td {
-  padding: 3px 6px;
-  border: 1px solid var(--color-border-strong);
-  text-align: left;
-}
-
-.ai-message-markdown th {
-  background: var(--color-bg-subtle);
-}
-
-.ai-message-markdown ul,
-.ai-message-markdown ol {
-  margin: 1px 0;
-  padding-left: 18px;
+.ai-message-markdown ol,
+.ai-message-markdown ul {
+  margin: 6px 0;
+  padding-inline-start: 22px;
 }
 
 .ai-message-markdown li {
-  margin: 1px 0;
+  margin: 0;
+  padding: 2px 0;
 }
 
-.ai-message-markdown pre {
-  background: var(--color-bg-subtle);
-  margin: 4px 0;
-  padding: 6px 10px;
-  border-radius: 8px;
-  overflow-x: auto;
+.ai-message-markdown li > p {
+  margin: 0;
 }
 
-.ai-message-copy {
-  margin-left: 8px;
+.ai-message-markdown li::marker {
   color: var(--color-text-faint);
-  font-size: 12px;
-  height: 22px;
-  padding: 0 4px;
 }
 
+.ai-message-markdown h1,
+.ai-message-markdown h2,
+.ai-message-markdown h3,
+.ai-message-markdown h4 {
+  margin: 12px 0 6px;
+}
+
+.ai-message-markdown h1:first-child,
+.ai-message-markdown h2:first-child,
+.ai-message-markdown h3:first-child,
+.ai-message-markdown h4:first-child {
+  margin-top: 0;
+}
+
+.ai-message-markdown table {
+  margin: 6px 0;
+  font-size: 12.5px;
+}
+
+/* 流式占位:首字到达前的「正在分析」呼吸态 */
+.ai-thinking-inline {
+  color: var(--color-text-faint);
+  animation: ai-thinking-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes ai-thinking-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------- 待确认操作卡 ---------- */
 .ai-action-card {
   margin-top: 10px;
   padding: 12px 14px;
@@ -446,26 +420,112 @@
 .ai-action-title {
   color: var(--color-primary-dark);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .ai-action-desc {
   margin: 4px 0 10px;
-  color: var(--color-text-body);
+  color: var(--color-text-secondary);
   font-size: 12px;
 }
 
-/* 流式回复进行中：气泡尾部渲染一个闪烁光标，表示内容还在生成 */
+/* ---------- 输入区:贴底一体化输入壳 ---------- */
+.ai-chat-input-area {
+  flex-shrink: 0;
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-bg-card);
+}
+
+.ai-input-shell {
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-card);
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ai-input-shell:focus-within {
+  border-color: var(--color-primary);
+  /* 聚焦不加柔环:边框 0.8px + 3px 柔环叠加在实屏上会被读成
+     「内外两层框」——只变边框色,干净利落 */
+  box-shadow: none;
+}
+
+.ai-input-shell .ant-input {
+  font-size: 14px;
+  /* borderless 变体的默认内边距只有 5px 11px,文字几乎贴着外壳圆角 */
+  padding: 10px 14px 2px;
+  background: transparent;
+}
+
+/* borderless 变体在 hover/focus 时会给 textarea 自身叠一层底色,
+   与外壳的圆角边框形成「分层」感——边框与底色统一由外壳负责 */
+.ai-input-shell .ant-input-borderless:hover,
+.ai-input-shell .ant-input-borderless:focus,
+.ai-input-shell .ant-input-borderless:focus-within {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.ai-chat-input-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px 8px;
+}
+
+.ai-input-count {
+  color: var(--color-text-faint);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 流式光标 ---------- */
 .ai-message-streaming .ai-message-markdown::after {
   content: '▍';
   display: inline-block;
   margin-left: 2px;
-  color: var(--color-primary-dark);
+  color: #1d7a43;
   animation: ai-cursor-blink 1s steps(1) infinite;
 }
 
 @keyframes ai-cursor-blink {
   50% {
     opacity: 0;
+  }
+}
+
+/* ---------- 复制按钮 ---------- */
+.ai-message-copy {
+  margin-left: auto;
+  color: var(--color-text-faint);
+  font-size: 12px;
+  height: 22px;
+  padding: 0 4px;
+}
+
+/* ---------- 窄屏:双栏转单栏,高度回退为自然流 ---------- */
+@media (max-width: 1100px) {
+  .ai-assistant-page {
+    height: auto;
+    min-height: calc(100vh - 64px - 48px);
+  }
+
+  .ai-workbench {
+    flex-direction: column;
+  }
+
+  .ai-side-rail {
+    width: 100%;
+  }
+
+  .ai-prompt-list {
+    max-height: 240px;
+  }
+
+  .ai-chat-body {
+    min-height: 60vh;
   }
 }

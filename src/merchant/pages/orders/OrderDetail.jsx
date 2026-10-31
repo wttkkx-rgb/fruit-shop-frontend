@@ -22,6 +22,7 @@ import { getOrderById } from '../../api/orderApi'
 import './OrderList.css'
 import './OrderDetail.css'
 import { isImageAddress } from '../../utils/imageAddress'
+import { formatDateTime } from '../../utils/dateTime'
 
 const orderStatusConfig = {
   pendingPayment: {
@@ -226,7 +227,7 @@ function OrderDetail() {
     {
       key: 'createdAt',
       label: '下单时间',
-      children: order.createdAt,
+      children: formatDateTime(order.createdAt),
     },
     {
       key: 'productQuantity',

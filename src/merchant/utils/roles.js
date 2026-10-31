@@ -69,14 +69,16 @@ export const ROLE_OPTIONS = [
 
 /** 角色标签的配色与头像底色 */
 export const ROLE_STYLES = {
+  // 品牌色系：管理员用品牌绿（店铺的管理者），员工用中性墨绿灰。
+  // 取代原先的紫/蓝 AntD 默认色——随机撞色是「模板感」的来源之一。
   [ROLE_ADMIN]: {
     text: ROLE_LABELS[ROLE_ADMIN],
-    color: 'purple',
-    avatarColor: '#7a5af8',
+    color: 'green',
+    avatarColor: 'var(--color-primary-dark)',
   },
   [ROLE_EMPLOYEE]: {
     text: ROLE_LABELS[ROLE_EMPLOYEE],
-    color: 'blue',
-    avatarColor: '#1677ff',
+    color: 'default',
+    avatarColor: 'var(--color-text-body)',
   },
 }

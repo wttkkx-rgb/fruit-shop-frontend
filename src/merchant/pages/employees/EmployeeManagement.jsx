@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { formatDateTime } from '../../utils/dateTime'
 import {
   DeleteOutlined,
   EditOutlined,
@@ -409,7 +410,7 @@ function EmployeeManagement() {
             style={{
               backgroundColor:
                 avatarColors[employee.role] ||
-                '#1677ff',
+                'var(--color-text-body)',
             }}
           >
             {employee.name?.slice(0, 1) || '员'}
@@ -475,7 +476,7 @@ function EmployeeManagement() {
       width: 180,
 
       render: (lastLoginAt) =>
-        lastLoginAt || '尚未登录',
+        formatDateTime(lastLoginAt),
     },
     {
       title: '操作',
