@@ -18,7 +18,9 @@ colors:
   border: "#E3EAE4"
   border-strong: "#D3DED6"
   divider: "#EBF0EB"
-  sidebar-bg: "#14201A"
+  sidebar-bg: "#16302B"
+  sidebar-bg-deep: "#0A1815"
+  sidebar-glow-teal: "rgba(45, 160, 140, 0.35)"
   sidebar-text: "#B8C7BE"
   sidebar-text-dim: "#8FA096"
   sidebar-selected: "#1F7A45"
@@ -202,9 +204,12 @@ components:
 - 8px 圆角、叶脉线边框；聚焦 = 3px 品牌绿柔环（controlOutline）；光标 `caret-color` 品牌绿。
 
 ### Navigation
-- **深色侧栏**（「墨绿夜幕」）：236px 宽，底色 #14201A 墨绿黑，与纸面内容区形成整站唯一的明暗大对比——这是布局上第一眼的识别点。
-  菜单行 40px、10px 边距、8px 圆角；普通项 #B8C7BE，hover 白色 6% 洗底；
-  **选中项 = 品牌绿实底 #1F7A45 + 白字**，整站唯一的实底绿块。
+- **深色玻璃侧栏**（「墨绿夜幕 × 玻璃拟态」）：236px 宽，底色为深青绿渐变
+  （#16302B → #0A1815），叠加两处品牌色光斑（左上品牌绿、右下青绿）——
+  光斑是玻璃态 blur 的「可折射物」。菜单行 40px、10px 边距、8px 圆角；
+  普通项 #B8C7BE，hover 白色 7% 洗底；
+  **选中项 = 玻璃态**：白色 10% 半透明底 + backdrop-filter blur(14px) + 白色 16% 细描边，
+  深底上轻盈通透，不与内容区争夺视觉权重。
 - 品牌章在深底上带 1px 白色微描边；标题白字、副题雾灰。
 - 顶栏保持纸白：页题 17px/650 + 12px 雾灰副题（每页一段固定说明文案）。
 

@@ -90,9 +90,10 @@ export const appTheme = {
       itemBorderRadius: 8,
       darkItemBg: 'transparent',
       darkItemColor: '#b8c7be',
-      darkItemHoverBg: 'rgba(255, 255, 255, 0.06)',
-      darkItemSelectedBg: '#1f7a45',
-      darkItemSelectedColor: '#ffffff',
+      darkItemHoverBg: 'rgba(255, 255, 255, 0.07)',
+      // 选中项玻璃态:半透明白底(blur 由 MerchantLayout.css 补充)
+      darkItemSelectedBg: 'rgba(255, 255, 255, 0.10)',
+      darkItemSelectedColor: '#eaf6ee',
       activeBarBorderWidth: 0,
     },
     Table: {

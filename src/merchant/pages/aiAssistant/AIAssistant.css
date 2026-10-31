@@ -391,6 +391,23 @@
   font-size: 12.5px;
 }
 
+/* 表格列间距:默认单元格几乎无内边距,「指标|数值」两列贴在一起 */
+.ai-message-markdown table th,
+.ai-message-markdown table td {
+  padding: 5px 20px 5px 0;
+  text-align: left;
+}
+
+.ai-message-markdown table th:first-child,
+.ai-message-markdown table td:first-child {
+  padding-left: 0;
+}
+
+.ai-message-markdown table th {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
 /* 流式占位:首字到达前的「正在分析」呼吸态 */
 .ai-thinking-inline {
   color: var(--color-text-faint);

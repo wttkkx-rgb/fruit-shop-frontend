@@ -11,10 +11,23 @@ import {
   UsergroupAddOutlined,
 } from '@ant-design/icons'
 import { Menu } from 'antd'
+import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
 import LogoMark from '../components/LogoMark'
 import { isMerchantAdmin } from '../utils/authStorage'
+
+/** 折叠状态存本地：刷新页面、切换路由都保持用户上次的选择。 */
+const COLLAPSE_STORAGE_KEY = 'merchant_sidebar_collapsed'
+
+function readCollapsed() {
+  try {
+    return localStorage.getItem(COLLAPSE_STORAGE_KEY) === '1'
+  } catch {
+    // 隐私模式下 localStorage 可能抛异常，当作展开处理
+    return false
+  }
+}
 
 // 左侧菜单配置
 const menuItems = [
@@ -75,6 +88,18 @@ const menuItems = [
 function Sidebar() {
   const navigate = useNavigate()
   const location = useLocation()
+  const [collapsed, setCollapsed] = useState(readCollapsed)
+
+  const toggleCollapsed = () => {
+    const next = !collapsed
+    setCollapsed(next)
+
+    try {
+      localStorage.setItem(COLLAPSE_STORAGE_KEY, next ? '1' : '0')
+    } catch {
+      // 存不进去也不影响本次交互，只是刷新后回到展开态
+    }
+  }
 
   const visibleMenuItems = menuItems
     .filter((item) => {
@@ -91,11 +116,27 @@ function Sidebar() {
   }
 
   return (
-    <aside className="merchant-sidebar">
+    <aside
+      className={
+        collapsed
+          ? 'merchant-sidebar merchant-sidebar--collapsed'
+          : 'merchant-sidebar'
+      }
+    >
       <div className="merchant-logo">
-        <LogoMark className="merchant-logo-mark" />
+        {/* Logo 本身就是折叠开关：点击图标收起 / 展开侧栏。
+            比另起一个按钮更省地方，折叠后这里也是唯一还露着的元素。 */}
+        <button
+          type="button"
+          className="merchant-logo-btn"
+          onClick={toggleCollapsed}
+          aria-label={collapsed ? '展开侧边栏' : '收起侧边栏'}
+          title={collapsed ? '展开侧边栏' : '收起侧边栏'}
+        >
+          <LogoMark className="merchant-logo-mark" />
+        </button>
 
-        <div>
+        <div className="merchant-logo-text">
           <div className="merchant-logo-title">
             AI 水果店
           </div>
@@ -106,9 +147,12 @@ function Sidebar() {
         </div>
       </div>
 
+      {/* inlineCollapsed 是 antd Menu 的折叠模式：只留图标，鼠标悬停弹出名称。
+          折叠态下外层 aside 的宽度也要跟着变，否则图标会被挤到左边。 */}
       <Menu
         mode="inline"
         theme="dark"
+        inlineCollapsed={collapsed}
         items={visibleMenuItems}
         selectedKeys={[location.pathname]}
         onClick={handleMenuClick}

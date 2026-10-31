@@ -8,15 +8,104 @@
   background-color: var(--color-bg-page);
 }
 
-/* 左侧菜单区域：墨绿深底，与纸面内容区形成明暗对比。
-   菜单项配色由 theme.js 的 Menu 暗色令牌驱动，这里只管壳。 */
+/* 左侧菜单区域：深青绿渐变底 + 品牌光斑，为玻璃态选中项提供折射背景。
+   菜单项配色由 theme.js 的 Menu 暗色令牌驱动。 */
 .merchant-sidebar {
+  /* sticky + 固定 100vh：页面内容再长、窗口再矮，侧栏都钉在视口上，
+     底部的折叠按钮始终够得着。原来只有 min-height: 100vh，侧栏会跟着
+     页面一起拉长，按钮被推到文档最底部，配合 overflow:hidden 连滚动条
+     都没有 —— 窗口一矮就彻底点不到。 */
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  align-self: flex-start;
   display: flex;
   flex-direction: column;
   width: 236px;
-  min-height: 100vh;
+  height: 100vh;
   flex-shrink: 0;
-  background-color: var(--color-sidebar-bg);
+  background: var(--color-sidebar-bg);
+  overflow: hidden;
+  /* 折叠是用户主动触发的，宽度变化用过渡而不是瞬移 */
+  transition: width 0.22s var(--ease-out-expo);
+}
+
+/* 折叠态：只留图标。80px 是 antd Menu inlineCollapsed 的默认宽度，
+   两边一致才不会出现「图标栏比菜单宽」的错位。 */
+.merchant-sidebar--collapsed {
+  width: 80px;
+}
+
+.merchant-sidebar--collapsed .merchant-logo {
+  justify-content: center;
+  padding: 0;
+}
+
+/* 折叠时藏掉品牌文字，只留 Logo 图形 */
+.merchant-sidebar--collapsed .merchant-logo-text {
+  display: none;
+}
+
+/* 折叠开关就是 Logo 本身：点图标收起 / 展开。
+   做成按钮是为了键盘可达（Tab 能聚焦、Enter 能触发），视觉上仍然是那个圆角 Logo。 */
+.merchant-logo-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 34px 的图标 + 3px 内边距 = 40x40 的点击区，比贴着图形边缘好点 */
+  padding: 3px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    transform 0.16s var(--ease-out-expo),
+    box-shadow 0.16s var(--ease-out-expo);
+}
+
+.merchant-logo-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.10);
+}
+
+.merchant-logo-btn:active {
+  transform: scale(0.97);
+}
+
+.merchant-logo-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.45);
+  outline-offset: 3px;
+}
+
+/* 品牌色光斑：玻璃态 blur 的「可折射物」 */
+.merchant-sidebar::before,
+.merchant-sidebar::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.merchant-sidebar::before {
+  width: 280px;
+  height: 280px;
+  top: -90px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(31, 122, 69, 0.55), transparent 70%);
+}
+
+.merchant-sidebar::after {
+  width: 320px;
+  height: 320px;
+  bottom: -120px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(45, 160, 140, 0.35), transparent 70%);
+}
+
+.merchant-logo,
+.merchant-menu {
+  position: relative;
+  z-index: 1;
 }
 
 /* 左上角品牌区域 */
@@ -56,7 +145,42 @@
   padding: 10px 0;
   border-inline-end: none !important;
   flex: 1;
+  /* 菜单自己滚，而不是把折叠按钮顶出视口：
+     矮窗口下 10 个菜单项放不下时，只有这一块出现滚动条。 */
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: transparent;
+}
+
+/* 菜单滚动条：细、半透明，不抢视觉 */
+.merchant-menu {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.merchant-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.merchant-menu::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.merchant-menu::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+/* 选中项玻璃态：半透明白底 + backdrop-filter 模糊 + 细描边
+   （backdrop-filter 无法走 AntD 令牌，在此以 CSS 补充） */
+.merchant-menu .ant-menu-item-selected {
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 4px 16px rgba(0, 0, 0, 0.20);
 }
 
 /* 右侧主体区域 */
