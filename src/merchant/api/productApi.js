@@ -36,6 +36,10 @@ export async function getProductPage(params = {}) {
         : params.stockStatus,
     page: params.page || 1,
     pageSize: params.pageSize || 5,
+    // 列头排序也要透传：这里曾经是白名单式构造参数，漏了这两个键，
+    // 后端 SortSpec 与列头的 sorter 都做好了，请求里却始终没有排序参数
+    sortField: params.sortField || '',
+    sortOrder: params.sortOrder || '',
   })
 
   return {

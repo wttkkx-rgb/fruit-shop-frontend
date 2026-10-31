@@ -17,6 +17,11 @@ import {
 } from '../../../api/productApi'
 import ProductImage from '../../../components/ProductImage'
 import { formatDateTime } from '../../../utils/dateTime'
+import {
+  sortOrderOf,
+  sorterChanged,
+  toSortParams,
+} from '../../../utils/tableSort'
 
 const PAGE_SIZE = 5
 
@@ -49,7 +54,7 @@ function ProductEditButton({ productId }) {
 }
 
 // 商品表格每一列的设置
-const createColumns = (handleToggleStatus, handleDelete) => [
+const createColumns = (handleToggleStatus, handleDelete, sorter) => [
   {
     title: '商品图片',
     dataIndex: 'image',
@@ -90,6 +95,10 @@ const createColumns = (handleToggleStatus, handleDelete) => [
     dataIndex: 'stock',
     key: 'stock',
     width: 100,
+    // 后端 SortSpec 早就登记了 stock（coalesce(stock, 0)），只是前端一直没接，
+    // 结果这一列点不动。列头排序走服务端，对全部商品生效而不是只排当前页。
+    sorter: true,
+    sortOrder: sortOrderOf(sorter, 'stock'),
     render: (stock) => {
       let color = 'green'
       let text = `${stock} 件`
@@ -178,6 +187,7 @@ function ProductTable({ filters }) {
   const [total, setTotal] = useState(0)
   const [page, setPage] = useState(1)
   const [loading, setLoading] = useState(false)
+  const [sorter, setSorter] = useState(null)
 
   const loadProducts = async () => {
     try {
@@ -187,6 +197,7 @@ function ProductTable({ filters }) {
         ...filters,
         page,
         pageSize: PAGE_SIZE,
+        ...toSortParams(sorter),
       })
 
       setProducts(result.rows)
@@ -203,7 +214,10 @@ function ProductTable({ filters }) {
 
   useEffect(() => {
     loadProducts()
-  }, [filters, page])
+    // loadProducts 每次渲染都会重建，列进依赖反而每渲染一次就请求一次；
+    // 真正决定是否重新拉数据的是下面这三项
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filters, page, sorter])
 
   // 筛选条件变了要回到第 1 页。这里在渲染阶段直接调整，而不是放进 useEffect：
   // 否则会先按旧页码发一次请求、再纠正页码发第二次，两个响应还可能竞态覆盖。
@@ -273,7 +287,7 @@ function ProductTable({ filters }) {
     }
   }
 
-  const columns = createColumns(handleToggleStatus, handleDelete)
+  const columns = createColumns(handleToggleStatus, handleDelete, sorter)
 
   return (
     <Card
@@ -286,6 +300,15 @@ function ProductTable({ filters }) {
         dataSource={products}
         loading={loading}
         rowKey="id"
+        onChange={(pagination, tableFilters, nextSorter) => {
+          // 换了排序键就回第一页：否则停在「另一个排序下的第 3 页」，
+          // 用户会以为排序没生效
+          if (sorterChanged(sorter, nextSorter)) {
+            setPage(1)
+          }
+
+          setSorter(nextSorter)
+        }}
         pagination={{
           current: page,
           pageSize: PAGE_SIZE,
